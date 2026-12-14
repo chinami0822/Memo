@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="なんでもメモ">
+<meta name="theme-color" content="#f6f5f2">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>なんでもメモ</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#222;--sub:#777;--line:#e4e2dd;--acc:#2f6f5e;--warn:#b5651d}
+*{box-sizing:border-box}
+[data-act]{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Hiragino Sans",sans-serif;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 12px 6px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;padding:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px;color:var(--ink)}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#status{font-size:12px;color:var(--sub);margin-top:4px;min-height:18px}
+main{padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:16px}
+.meta{font-size:12px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sub{color:var(--sub);font-size:13px}
+.chip{background:#e8f0ed;color:var(--acc);border-radius:999px;padding:1px 8px}
+.chip.pending{background:#fbeee2;color:var(--warn)}
+.body{white-space:pre-wrap;margin-top:6px}
+.clip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none}
+.photos img{width:100%;border-radius:8px;margin-top:8px}
+#composer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:6}
+#composer textarea{width:100%;min-height:56px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);font-family:inherit}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;color:var(--ink);display:inline-block}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.danger{color:#b00020}
+.grow{flex:1}
+#pending-photos{display:flex;gap:6px;overflow-x:auto}
+#pending-photos img{width:44px;height:44px;object-fit:cover;border-radius:6px;margin-bottom:6px}
+input[type=text],input[type=password],select,textarea.edit{width:100%;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-family:inherit}
+textarea.edit{min-height:160px}
+label.f{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px}
+.catrow{display:flex;align-items:center;gap:8px}
+.hidden{display:none}
+details summary{color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="tabs">
+    <button data-act="tab" data-v="all">すべて</button>
+    <button data-act="tab" data-v="cats">カテゴリ</button>
+    <button data-act="tab" data-v="settings">設定</button>
+  </div>
+  <div id="status"></div>
+</header>
+<main id="main"></main>
+<div id="composer">
+  <div id="pending-photos"></div>
+  <textarea id="input" placeholder="なんでも書く…"></textarea>
+  <div class="row" style="margin-top:6px">
+    <label class="btn">📷 写真<input id="photo" type="file" accept="image/*" multiple hidden></label>
+    <span class="grow"></span>
+    <button class="btn pri" id="save">保存</button>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toISOString();
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=iso=>{const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
+const API='https://generativelanguage.googleapis.com/v1beta';
+
+let db, settings={apiKey:'',model:'',models:[],allowNew:true};
+let view='all', prevView='all', pendingFiles=[], processing=false, quotaHit=false;
+const urlCache=new Map();
+
+/* ---------- 保存（IndexedDB） ---------- */
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('memoapp',1);
+  r.onupgradeneeded=()=>{const d=r.result;for(const s of['memos','categories','photos'])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'});if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv',{keyPath:'k'});};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+const P=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const st=(s,m='readonly')=>db.transaction(s,m).objectStore(s);
+const getAll=s=>P(st(s).getAll());
+const get=(s,k)=>P(st(s).get(k));
+const put=(s,v)=>P(st(s,'readwrite').put(v));
+const del=(s,k)=>P(st(s,'readwrite').delete(k));
+async function kvGet(k,d){const r=await get('kv',k);return r?r.v:d;}
+const kvSet=(k,v)=>put('kv',{k,v});
+async function loadSettings(){settings.apiKey=await kvGet('apiKey','');settings.model=await kvGet('model','');settings.models=await kvGet('models',[]);settings.allowNew=await kvGet('allowNew',true);}
+
+/* ---------- 写真 ---------- */
+function loadImg(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob);const i=new Image();
+  i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('画像を読み込めませんでした'))};i.src=u;});}
+async function resize(blob,max){const i=await loadImg(blob);const s=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);
+  c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('画像の変換に失敗')),'image/jpeg',0.85));}
+const b64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(blob);});
+async function photoBlob(id){const p=await get('photos',id);return p?new Blob([p.data],{type:p.type}):null;}
+async function photoURL(id){if(urlCache.has(id))return urlCache.get(id);const b=await photoBlob(id);if(!b)return '';const u=URL.createObjectURL(b);urlCache.set(id,u);return u;}
+
+/* ---------- カテゴリ ---------- */
+async function addCategory(name){
+  const cats=(await getAll('categories')).filter(c=>!c.deleted);
+  const ex=cats.find(c=>c.name.trim().toLowerCase()===name.trim().toLowerCase());
+  if(ex)return ex;
+  const c={id:uid(),name:name.trim(),createdAt:now(),updatedAt:now(),deleted:false};
+  await put('categories',c);return c;}
+
+/* ---------- 画面 ---------- */
+async function cardHTML(m,catName){
+  const imgs=(await Promise.all((m.photoIds||[]).slice(0,4).map(photoURL))).filter(Boolean).map(u=>`<img src="${u}" alt="">`).join('');
+  const title=m.title||((m.raw||'').split('\n')[0]||'写真メモ').slice(0,40);
+  const badge=m.status==='pending'?'<span class="chip pending">未整理</span>':m.status==='error'?'<span class="chip pending">エラー</span>':'';
+  return `<div class="card" data-act="open" data-id="${m.id}"><h3>${esc(title)}</h3>
+  <div class="meta"><span class="chip">${esc(catName(m.categoryId))}</span>${badge}<span>${fmt(m.createdAt)}</span></div>
+  <div class="body clip">${esc(m.text||m.raw)}</div>${imgs?`<div class="thumbs">${imgs}</div>`:''}</div>`;}
+async function listHTML(list,catName){
+  if(!list.length)return '<p class="sub">メモはまだありません。</p>';
+  return (await Promise.all(list.map(m=>cardHTML(m,catName)))).join('');}
+function catsHTML(memos,cats){
+  const valid=new Set(cats.map(c=>c.id));
+  const count=id=>memos.filter(m=>(valid.has(m.categoryId)?m.categoryId:null)===id).length;
+  const rows=cats.map(c=>`<div class="card catrow"><span class="grow" data-act="opencat" data-id="${c.id}">${esc(c.name)} <span class="sub">(${count(c.id)})</span></span>
+    <button class="btn" data-act="renamecat" data-id="${c.id}">名前</button><button class="btn danger" data-act="delcat" data-id="${c.id}">削除</button></div>`).join('');
+  return `<div class="card"><div class="row" style="margin:0"><input type="text" id="newcat" placeholder="新しいカテゴリ名"><button class="btn pri" data-act="addcat">追加</button></div></div>
+  ${rows}<div class="card catrow"><span class="grow" data-act="opencat" data-id="">未分類 <span class="sub">(${count(null)})</span></span></div>`;}
+async function memoHTML(id,cats){
+  const m=await get('memos',id);if(!m||m.deleted)return '<p>見つかりません</p>';
+  const imgs=(await Promise.all((m.photoIds||[]).map(photoURL))).filter(Boolean).map(u=>`<img src="${u}" alt="">`).join('');
+  const opts=['<option value="">未分類</option>',...cats.map(c=>`<option value="${c.id}" ${c.id===m.categoryId?'selected':''}>${esc(c.name)}</option>`)].join('');
+  const s={pending:'未整理',error:'エラー',done:'整理済み'}[m.status]||'';
+  return `<div class="row" style="margin:0 0 10px"><button class="btn" data-act="back">← 戻る</button></div>
+  <div class="card">
+    <div class="meta"><span>${fmt(m.createdAt)}</span><span>${s}</span></div>
+    ${m.status==='error'?`<p class="sub">${esc(m.error)}</p>`:''}
+    <label class="f">タイトル</label><input type="text" id="e-title" value="${esc(m.title)}">
+    <label class="f">カテゴリ</label><select id="e-cat">${opts}</select>
+    <label class="f">整理された文章</label><textarea class="edit" id="e-text">${esc(m.text)}</textarea>
+    ${imgs?`<div class="photos">${imgs}</div>`:''}
+    <details style="margin-top:12px"><summary>原文</summary><textarea class="edit" id="e-raw">${esc(m.raw)}</textarea></details>
+    <div class="row"><button class="btn pri" data-act="savememo" data-id="${m.id}">保存</button><button class="btn" data-act="reorg" data-id="${m.id}">原文からAIで再整理</button></div>
+    <div class="row" style="margin-top:20px"><button class="btn danger" data-act="delmemo" data-id="${m.id}">削除</button></div>
+  </div>`;}
+async function settingsHTML(memos){
+  const persisted=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false;
+  const models=settings.models.length?settings.models:(settings.model?[settings.model]:[]);
+  const opts=models.map(n=>`<option ${n===settings.model?'selected':''}>${esc(n)}</option>`).join('')||'<option value="">（キーを保存すると表示されます）</option>';
+  return `<div class="card">
+    <label class="f">Gemini APIキー（このiPhoneの中だけに保存されます）</label>
+    <input type="password" id="s-key" value="${esc(settings.apiKey)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="row"><button class="btn pri" data-act="savekey">保存してモデル一覧を取得</button></div>
+    <label class="f">使うモデル</label><select id="s-model">${opts}</select>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="s-allownew" ${settings.allowNew?'checked':''}>合うカテゴリがない時、AIが新しく作ってよい</label>
+    <div class="row"><button class="btn" data-act="savesettings">設定を保存</button><button class="btn" data-act="runnow">今すぐ整理</button></div>
+  </div>
+  <div class="card"><label class="f">バックアップ</label>
+    <div class="row"><button class="btn" data-act="export">書き出し</button><label class="btn">読み込み<input type="file" id="s-import" accept="application/json,.json" hidden></label></div>
+    <p class="sub">メモ ${memos.length}件 ・ 保存領域の保護: ${persisted?'有効':'未確認'}</p></div>`;}
+
+function updateStatus(memos){
+  const pend=memos.filter(m=>m.status==='pending').length,err=memos.filter(m=>m.status==='error').length;
+  const s=[navigator.onLine?'オンライン':'オフライン（書いたものは保存されています）'];
+  if(!settings.apiKey)s.push('APIキー未設定（設定タブ）');
+  if(pend)s.push(`未整理 ${pend}件`);if(err)s.push(`エラー ${err}件`);
+  if(processing)s.push('整理中…');if(quotaHit)s.push('AIの利用上限。しばらく後に再開します');
+  $('#status').textContent=s.join(' ・ ');}
+
+async function render(){
+  const v=view;
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',v===b.dataset.v||(b.dataset.v==='cats'&&v.startsWith('cat:'))));
+  $('#composer').classList.toggle('hidden',!(v==='all'||v==='cats'||v.startsWith('cat:')));
+  const memos=(await getAll('memos')).filter(m=>!m.deleted).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  const cats=(await getAll('categories')).filter(c=>!c.deleted).sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+  const catName=id=>(cats.find(c=>c.id===id)||{}).name||'未分類';
+  updateStatus(memos);
+  let html='';
+  if(v==='all')html=await listHTML(memos,catName);
+  else if(v==='cats')html=catsHTML(memos,cats);
+  else if(v.startsWith('cat:')){const id=v.slice(4)||null;const valid=new Set(cats.map(c=>c.id));
+    const list=memos.filter(m=>(valid.has(m.categoryId)?m.categoryId:null)===id);
+    html=`<div class="row" style="margin:0 0 10px"><button class="btn" data-act="tab" data-v="cats">← カテゴリ</button><strong>${esc(id?catName(id):'未分類')}</strong></div>`+await listHTML(list,catName);}
+  else if(v.startsWith('memo:'))html=await memoHTML(v.slice(5),cats);
+  else if(v==='settings')html=await settingsHTML(memos);
+  if(view===v)$('#main').innerHTML=html;}
+
+async function refresh(){
+  const a=document.activeElement;
+  const editing=a&&$('#main').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);
+  if(editing||view.startsWith('memo:')||view==='settings')updateStatus((await getAll('memos')).filter(m=>!m.deleted));
+  else await render();}
+
+/* ---------- AI整理 ---------- */
+async function fetchModels(key){
+  const r=await fetch(`${API}/models?pageSize=1000&key=${encodeURIComponent(key)}`);
+  if(!r.ok)throw new Error(`モデル一覧を取得できません (${r.status})：キーを確認してください`);
+  const j=await r.json();
+  return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
+    .map(m=>m.name.replace('models/','')).filter(n=>/gemini/.test(n)&&!/(tts|image|live|audio|embedding|robotics|computer)/.test(n));}
+function pickDefault(list){
+  const ver=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0);
+  const stable=list.filter(n=>/^gemini-[\d.]+-flash$/.test(n)).sort((a,b)=>ver(b)-ver(a));
+  if(stable.length)return stable[0];
+  const any=list.filter(n=>/flash/.test(n)&&!/lite/.test(n)).sort((a,b)=>ver(b)-ver(a));
+  return any[0]||list[0]||'';}
+
+async function organize(m){
+  const cats=(await getAll('categories')).filter(c=>!c.deleted);
+  const names=cats.map(c=>`「${c.name}」`).join('、')||'（まだなし）';
+  const prompt=`あなたは個人メモの整理係です。次のメモ（と添付写真）を読み、JSONだけを返してください。
+形式: {"title":"","text":"","category":"","newCategory":""}
+- title: 内容がひと目でわかる短いタイトル（20文字以内）
+- text: 原文の意味を変えずに、読みやすく整理した文章。必要なら箇条書き。原文にない事実は足さない。英語の専門用語や固有名詞はそのまま残す。文字がなく写真だけの場合は、写真の内容を簡潔に書く。
+- category: 次の既存カテゴリから最も合うものを1つ、名前をそのまま書く: ${names}
+- newCategory: ${settings.allowNew?'既存カテゴリのどれにも合わない場合だけ、新しいカテゴリ名（短い名詞、10文字以内）を書き、categoryは空にする。合うものがあれば空にする。':'常に空にする。合うものがなければcategoryも空にする。'}
+
+メモ原文:
+${m.raw||'（文字なし・写真のみ）'}`;
+  const parts=[{text:prompt}];
+  for(const pid of (m.photoIds||[]).slice(0,4)){const b=await photoBlob(pid);if(b){const small=await resize(b,768);parts.push({inlineData:{mimeType:'image/jpeg',data:await b64(small)}});}}
+  const r=await fetch(`${API}/models/${settings.model}:generateContent?key=${encodeURIComponent(settings.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',temperature:0.3}})});
+  if(!r.ok){const e=new Error(`AIエラー ${r.status}: ${(await r.text()).slice(0,200)}`);e.status=r.status;throw e;}
+  const j=await r.json();
+  const txt=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+  let out;try{out=JSON.parse(txt.replace(/^```(?:json)?\s*|\s*```$/g,'').trim());}catch(_){const e=new Error('AIの返答を読み取れませんでした');e.status='parse';throw e;}
+  const find=n=>cats.find(c=>c.name.trim().toLowerCase()===String(n||'').trim().toLowerCase());
+  let catId=null;
+  if(out.category&&find(out.category))catId=find(out.category).id;
+  else if(settings.allowNew&&String(out.newCategory||'').trim())catId=(await addCategory(String(out.newCategory).trim().slice(0,20))).id;
+  const cur=await get('memos',m.id);
+  if(!cur||cur.deleted||cur.raw!==m.raw||cur.status!=='pending')return;
+  cur.title=String(out.title||'').slice(0,60);cur.text=String(out.text||'');
+  if(!cur.catManual)cur.categoryId=catId;
+  cur.status='done';cur.error='';cur.updatedAt=now();
+  await put('memos',cur);}
+
+async function processQueue(){
+  if(processing||quotaHit||!navigator.onLine||!settings.apiKey||!settings.model){await refresh();return;}
+  processing=true;await refresh();
+  try{
+    const list=(await getAll('memos')).filter(m=>!m.deleted&&m.status==='pending').sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+    for(const m of list){
+      try{await organize(m);}
+      catch(err){
+        if(err.status===429){quotaHit=true;setTimeout(()=>{quotaHit=false;processQueue();},10*60*1000);break;}
+        if(!err.status)break; // 通信が切れた：未整理のまま次回へ
+        const cur=await get('memos',m.id);
+        if(cur&&cur.raw===m.raw){cur.status='error';cur.error=err.message;cur.updatedAt=now();await put('memos',cur);}
+      }
+      await refresh();await sleep(1500);
+    }
+  }finally{processing=false;await refresh();}}
+
+/* ---------- 入力 ---------- */
+function renderPending(){$('#pending-photos').innerHTML=pendingFiles.map((f,i)=>`<img src="${URL.createObjectURL(f)}" data-act="rmphoto" data-i="${i}" alt="">`).join('');}
+async function saveNew(){
+  const btn=$('#save');const raw=$('#input').value.trim();
+  if(!raw&&!pendingFiles.length)return;
+  btn.disabled=true;
+  try{
+    const id=uid(),photoIds=[];
+    for(const f of pendingFiles){const b=await resize(f,1600);const pid=uid();
+      await put('photos',{id:pid,memoId:id,type:'image/jpeg',data:await b.arrayBuffer()});photoIds.push(pid);}
+    await put('memos',{id,createdAt:now(),updatedAt:now(),raw,title:'',text:'',categoryId:null,catManual:false,photoIds,status:'pending',error:'',deleted:false,detail:null});
+    $('#input').value='';$('#input').style.height='';pendingFiles=[];renderPending();
+    if(view!=='all'&&!view.startsWith('cat:'))view='all';
+    await render();processQueue();
+  }catch(err){alert('保存に失敗しました: '+err.message);}
+  finally{btn.disabled=false;}}
+
+/* ---------- バックアップ ---------- */
+async function exportData(){
+  const photos=await getAll('photos');
+  const ph=await Promise.all(photos.map(async p=>({id:p.id,memoId:p.memoId,type:p.type,data:await b64(new Blob([p.data],{type:p.type}))})));
+  const blob=new Blob([JSON.stringify({version:1,exportedAt:now(),memos:await getAll('memos'),categories:await getAll('categories'),photos:ph})],{type:'application/json'});
+  const name=`memo-backup-${new Date().toISOString().slice(0,10)}.json`;
+  const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});}catch(e){if(e.name!=='AbortError')throw e;}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}}
+async function importData(f){
+  const d=JSON.parse(await f.text());let n=0;
+  for(const m of d.memos||[]){const ex=await get('memos',m.id);if(!ex||ex.updatedAt<m.updatedAt){await put('memos',m);n++;}}
+  for(const c of d.categories||[]){const ex=await get('categories',c.id);if(!ex||ex.updatedAt<c.updatedAt)await put('categories',c);}
+  for(const p of d.photos||[]){if(!(await get('photos',p.id))){const bin=atob(p.data);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    await put('photos',{id:p.id,memoId:p.memoId,type:p.type,data:u8.buffer});}}
+  alert(`読み込み完了（メモ ${n}件を追加・更新）`);}
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act,id=t.dataset.id;
+  try{
+    switch(a){
+      case 'tab':view=t.dataset.v;break;
+      case 'open':prevView=view;view='memo:'+id;break;
+      case 'back':view=prevView;break;
+      case 'opencat':view='cat:'+id;break;
+      case 'rmphoto':pendingFiles.splice(+t.dataset.i,1);renderPending();return;
+      case 'addcat':{const n=$('#newcat').value.trim();if(!n)return;await addCategory(n);break;}
+      case 'renamecat':{const c=await get('categories',id);const n=prompt('新しい名前',c.name);if(!n||!n.trim())return;c.name=n.trim();c.updatedAt=now();await put('categories',c);break;}
+      case 'delcat':{const c=await get('categories',id);if(!confirm(`「${c.name}」を削除しますか？\n中のメモは未分類に移ります。`))return;
+        c.deleted=true;c.updatedAt=now();await put('categories',c);
+        for(const m of await getAll('memos'))if(m.categoryId===id){m.categoryId=null;m.updatedAt=now();await put('memos',m);}break;}
+      case 'savememo':{const m=await get('memos',id);const nc=$('#e-cat').value||null;
+        if(nc!==(m.categoryId||null))m.catManual=true;
+        m.categoryId=nc;m.title=$('#e-title').value.trim();m.text=$('#e-text').value;m.raw=$('#e-raw').value;m.updatedAt=now();
+        await put('memos',m);view=prevView;break;}
+      case 'reorg':{const m=await get('memos',id);m.raw=$('#e-raw').value;m.status='pending';m.catManual=false;m.error='';m.updatedAt=now();
+        await put('memos',m);view=prevView;await render();processQueue();return;}
+      case 'delmemo':{if(!confirm('このメモを削除しますか？'))return;const m=await get('memos',id);
+        for(const pid of m.photoIds||[]){await del('photos',pid);if(urlCache.has(pid)){URL.revokeObjectURL(urlCache.get(pid));urlCache.delete(pid);}}
+        m.photoIds=[];m.deleted=true;m.updatedAt=now();await put('memos',m);view=prevView;break;}
+      case 'savekey':{const key=$('#s-key').value.trim();settings.apiKey=key;await kvSet('apiKey',key);
+        if(key){const list=await fetchModels(key);settings.models=list;await kvSet('models',list);
+          if(!list.includes(settings.model)){settings.model=pickDefault(list);await kvSet('model',settings.model);}
+          alert(`保存しました。使用モデル: ${settings.model||'（なし）'}`);quotaHit=false;processQueue();}
+        break;}
+      case 'savesettings':settings.model=$('#s-model').value;settings.allowNew=$('#s-allownew').checked;
+        await kvSet('model',settings.model);await kvSet('allowNew',settings.allowNew);quotaHit=false;alert('保存しました');processQueue();break;
+      case 'runnow':quotaHit=false;processQueue();return;
+      case 'export':await exportData();return;
+      default:return;
+    }
+    await render();
+    if(['tab','open','back','opencat'].includes(a))window.scrollTo(0,0);
+  }catch(err){alert(err.message||String(err));}
+});
+document.addEventListener('change',async e=>{
+  if(e.target.id==='photo'){pendingFiles.push(...e.target.files);e.target.value='';renderPending();}
+  if(e.target.id==='s-import'){const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{await importData(f);await render();}catch(err){alert('読み込み失敗: '+err.message);}}
+});
+$('#save').addEventListener('click',saveNew);
+$('#input').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,window.innerHeight*0.3)+'px';});
+window.addEventListener('online',processQueue);
+window.addEventListener('offline',refresh);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')processQueue();});
+setInterval(()=>{if(document.visibilityState==='visible')processQueue();},60000);
+
+(async()=>{
+  db=await openDB();await loadSettings();
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+  await render();processQueue();
+})();
+</script>
+</body>
+</html>
