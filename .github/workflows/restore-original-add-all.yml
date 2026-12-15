@@ -1,23 +1,22 @@
 name: Restore original app and add all-memos list
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  restore-and-update:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Restore original index.html and add all-memos list
+      - name: Restore original and replace recent-memo section
         shell: bash
         run: |
           set -e
@@ -28,23 +27,17 @@ jobs:
           path = Path('index.html')
           text = path.read_text(encoding='utf-8')
 
-          old = '''  if(memos.length){h+=`<div class="sec">最近のメモ</div>`;
-    const cmap=new Map(cats.map(c=>[c.id,c]));
-    h+=(await Promise.all(memos.slice(0,5).map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}
-  return h;}'''
+          old = '  if(memos.length){h+=`<div class="sec">最近のメモ</div>`;\n    const cmap=new Map(cats.map(c=>[c.id,c]));\n    h+=(await Promise.all(memos.slice(0,5).map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join(\'\');}\n  return h;}'
 
-          new = '''  if(memos.length){h+=`<div class="sec">すべてのメモ</div>`;
-    const cmap=new Map(cats.map(c=>[c.id,c]));
-    h+=(await Promise.all(memos.map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}
-  return h;}'''
+          new = '  if(memos.length){h+=`<div class="sec">すべてのメモ</div>`;\n    const cmap=new Map(cats.map(c=>[c.id,c]));\n    h+=(await Promise.all(memos.map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join(\'\');}\n  return h;}'
 
           if old not in text:
-              raise RuntimeError('Expected homeHTML block was not found')
+              raise RuntimeError('The original recent-memos block was not found')
 
           path.write_text(text.replace(old, new, 1), encoding='utf-8')
           PY
 
-      - name: Commit restored app
+      - name: Commit the final app
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
