@@ -1,0 +1,60 @@
+name: Restore original app and add all-memos list
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  restore-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore original index.html and add all-memos list
+        shell: bash
+        run: |
+          set -e
+          git show ceeccc9159d3506f26732a1a810210ddd3d84de6:index.html > index.html
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('index.html')
+          text = path.read_text(encoding='utf-8')
+
+          old = '''  if(memos.length){h+=`<div class="sec">最近のメモ</div>`;
+    const cmap=new Map(cats.map(c=>[c.id,c]));
+    h+=(await Promise.all(memos.slice(0,5).map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}
+  return h;}'''
+
+          new = '''  if(memos.length){h+=`<div class="sec">すべてのメモ</div>`;
+    const cmap=new Map(cats.map(c=>[c.id,c]));
+    h+=(await Promise.all(memos.map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}
+  return h;}'''
+
+          if old not in text:
+              raise RuntimeError('Expected homeHTML block was not found')
+
+          path.write_text(text.replace(old, new, 1), encoding='utf-8')
+          PY
+
+      - name: Commit restored app
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          rm -f .github/workflows/restore-original-add-all.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "元の機能を維持して全メモ一覧を追加 [skip ci]"
+          git push
