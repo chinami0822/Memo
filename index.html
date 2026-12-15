@@ -23,6 +23,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 #status{font-size:12px;color:var(--sub);min-height:18px}
 main{padding:6px 12px 12px}
 .sec{font-size:13px;color:var(--sub);font-weight:600;margin:12px 6px 6px;display:flex;align-items:center;gap:6px}
+/* 本棚 */
 .wall{background:var(--wall);border-left:8px solid var(--side);border-right:8px solid var(--side);border-top:10px solid var(--wall2);padding:30px 10px 0;display:flex;align-items:flex-end;gap:4px;min-height:150px;border-radius:6px 6px 0 0}
 .plank{height:21px;background:var(--pk);border-top:6px solid var(--pk-top);border-bottom:3px solid var(--pk-bot);border-radius:0 0 4px 4px;margin-bottom:14px}
 .bk{position:relative;flex:none;background:var(--b);color:var(--i);border-radius:3px 3px 1px 1px;display:flex;flex-direction:column;align-items:center;padding-top:24px;box-shadow:5px 0 0 var(--shadow)}
@@ -37,6 +38,7 @@ main{padding:6px 12px 12px}
 .tab{position:absolute;top:-26px;width:17px;height:26px;background:#FFE27A;color:#6B4A00;border-radius:2px 2px 0 0;font-size:11px;font-weight:700;display:flex;justify-content:center;padding-top:5px}
 .tab::after{content:"";position:absolute;right:0;top:0;border-left:5px solid transparent;border-top:5px solid #E9C552}
 .tab::before{content:"";position:absolute;inset:-10px -6px 0}
+/* メモカード */
 .mc{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin:0 2px 8px;min-height:52px}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid transparent}
 .mt{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -46,6 +48,7 @@ main{padding:6px 12px 12px}
 .chip.pend{background:var(--warn);color:#fff}
 .chip.gm{background:var(--gm-bg);color:var(--gm-ink)}
 .day{font-size:12px;color:var(--sub);font-weight:600;margin:10px 8px 6px}
+/* 共通 */
 .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
 .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -70,6 +73,7 @@ details summary{color:var(--sub);font-size:13px}
 #pending-photos{display:flex;gap:6px;overflow-x:auto;margin-top:6px}
 #pending-photos img{width:56px;height:56px;object-fit:cover;border-radius:10px}
 .linkc{background:var(--card);border:2px solid #F7D9E5;border-radius:20px;padding:12px 14px;margin-bottom:10px}
+/* 下のバー */
 #bar{position:fixed;left:0;right:0;bottom:0;height:calc(70px + env(safe-area-inset-bottom));padding:0 12px env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;z-index:8}
 .nb{width:48px;height:48px;border:none;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;border-radius:50%;padding:0;position:relative}
 .nb.on{color:var(--ink);background:#F6EADB}
@@ -78,6 +82,7 @@ details summary{color:var(--sub);font-size:13px}
 .gap{width:84px}
 #badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
 #plus{position:fixed;left:50%;margin-left:-40px;bottom:calc(30px + env(safe-area-inset-bottom));width:80px;height:80px;border-radius:50%;background:var(--acc);color:#fff;border:6px solid var(--bg);z-index:9;display:flex;align-items:center;justify-content:center;padding:0}
+/* ポップアップ */
 #modal{position:fixed;inset:0;background:rgba(40,30,20,.38);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:calc(56px + env(safe-area-inset-top)) 12px 12px}
 #modal.hidden{display:none}
 .sheet{background:var(--card);border-radius:26px;width:100%;max-width:480px;max-height:80vh;overflow:auto;padding:16px}
@@ -86,6 +91,7 @@ details summary{color:var(--sub);font-size:13px}
 .x{border:none;background:none;width:44px;height:44px;font-size:28px;line-height:1;color:var(--sub);padding:0}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
+/* 動き（押したときだけ） */
 .bk,.btn,.nb,.mc,.linkc,#plus,.icon{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .bk:active,.btn:active,.nb:active,.mc:active,.linkc:active,.icon:active{transform:scale(.93)}
 #plus.open{transform:rotate(45deg)}
@@ -102,29 +108,51 @@ details summary{color:var(--sub);font-size:13px}
 </head>
 <body>
 <header>
-  <div class="top"><strong data-act="go" data-v="home">なんでもメモ</strong><button class="icon" data-act="go" data-v="settings" aria-label="設定">⚙</button></div>
+  <div class="top">
+    <strong data-act="go" data-v="home">なんでもメモ</strong>
+    <button class="icon" data-act="go" data-v="settings" aria-label="設定">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
   <div id="status"></div>
 </header>
 <main id="main"></main>
+
 <nav id="bar">
-  <button class="nb" id="nb-home" data-act="go" data-v="home" aria-label="本棚">▤</button>
-  <button class="nb gm" id="gbtn" data-act="gemini" aria-label="Geminiに質問">✦</button>
+  <button class="nb" id="nb-home" data-act="go" data-v="home" aria-label="本棚">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5h4v14M10 19V7h4v12M16 19l2-13 3 .5-2 12.5M3 19h18"/></svg>
+  </button>
+  <button class="nb gm" id="gbtn" data-act="gemini" aria-label="Geminiに質問">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z"/></svg>
+  </button>
   <span class="gap"></span>
-  <button class="nb" id="nb-search" data-act="go" data-v="search" aria-label="検索">⌕</button>
-  <button class="nb" id="nb-marks" data-act="go" data-v="marks" aria-label="しおり一覧">♢<span id="badge"></span></button>
+  <button class="nb" id="nb-search" data-act="go" data-v="search" aria-label="検索">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  </button>
+  <button class="nb" id="nb-marks" data-act="go" data-v="marks" aria-label="しおり一覧">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10v18l-5-4-5 4z"/></svg>
+    <span id="badge"></span>
+  </button>
 </nav>
-<button id="plus" data-act="compose" aria-label="新しいメモ">+</button>
+<button id="plus" data-act="compose" aria-label="新しいメモ">
+  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
 <div id="modal" class="hidden"><div class="sheet" id="sheet"></div></div>
 <div id="toast"></div>
+
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>new Date().toISOString();
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=iso=>{const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
 const oneLine=s=>String(s||'').replace(/\s+/g,' ').trim();
+const shortUrl=u=>{const s=u.replace(/^https?:\/\//,'');return s.length>42?s.slice(0,42)+'…':s;};
 const today=()=>new Date().toLocaleDateString('sv');
 const API='https://generativelanguage.googleapis.com/v1beta';
+
+/* 背表紙の色（やさしめのポップ） */
 const COLORS=[
  {b:'#F2B9A8',l:'#F8D3C7',d:'#D9927E',i:'#6E2716'},
  {b:'#AEDCD2',l:'#CDEBE4',d:'#86C2B5',i:'#0B4F47'},
@@ -135,12 +163,17 @@ const COLORS=[
  {b:'#D8E6BE',l:'#E7F0D6',d:'#B7CC94',i:'#3E5418'},
  {b:'#F6CFA6',l:'#FAE2C9',d:'#DDAA78',i:'#6B3A0C'}];
 const UNCAT={b:'#DDD6CF',l:'#EAE5E0',d:'#C2B9B0',i:'#55504A'};
-let db,settings={apiKey:'',model:'',models:[],allowNew:true,autoLinks:true};
-let view='home',lastList='home',pendingFiles=[],processing=false,quotaHit=false,linking=false;
-let modalMode=null,gemCtx=null,draft='',bumpIds=new Set(),popIds=new Set();
+
+let db, settings={apiKey:'',model:'',models:[],allowNew:true,autoLinks:true};
+let view='home', lastList='home', pendingFiles=[], processing=false, quotaHit=false, linking=false;
+let modalMode=null, gemCtx=null, draft='', bumpIds=new Set(), popIds=new Set();
 const urlCache=new Map();
 const isListView=v=>v==='home'||v.startsWith('cat:')||v==='marks';
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('memoapp',2);r.onupgradeneeded=()=>{const d=r.result;for(const s of['memos','categories','photos','links'])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'});if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv',{keyPath:'k'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+
+/* ---------- 保存（IndexedDB） ---------- */
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('memoapp',2);
+  r.onupgradeneeded=()=>{const d=r.result;for(const s of['memos','categories','photos','links'])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'});if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv',{keyPath:'k'});};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 const P=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 const st=(s,m='readonly')=>db.transaction(s,m).objectStore(s);
 const getAll=s=>P(st(s).getAll());
@@ -149,32 +182,620 @@ const put=(s,v)=>P(st(s,'readwrite').put(v));
 const del=(s,k)=>P(st(s,'readwrite').delete(k));
 async function kvGet(k,d){const r=await get('kv',k);return r?r.v:d;}
 const kvSet=(k,v)=>put('kv',{k,v});
-async function loadSettings(){settings.apiKey=await kvGet('apiKey','');settings.model=await kvGet('model','');settings.models=await kvGet('models',[]);settings.allowNew=await kvGet('allowNew',true);settings.autoLinks=await kvGet('autoLinks',true);}
-async function addCategory(name){const all=await getAll('categories');const cats=all.filter(c=>!c.deleted);const ex=cats.find(c=>c.name.trim().toLowerCase()===name.trim().toLowerCase());if(ex)return ex;const used=new Set(cats.map(c=>c.ci));let ci=0;while(used.has(ci)&&ci<COLORS.length-1)ci++;if(used.has(ci))ci=all.length%COLORS.length;const c={id:uid(),name:name.trim(),ci,pinned:false,createdAt:now(),updatedAt:now(),deleted:false};await put('categories',c);return c;}
-async function ensureColors(){for(const c of await getAll('categories'))if(c.ci===undefined){let h=0;for(const ch of c.id)h=(h*31+ch.charCodeAt(0))>>>0;c.ci=h%COLORS.length;c.pinned=!!c.pinned;await put('categories',c);}}
+async function loadSettings(){settings.apiKey=await kvGet('apiKey','');settings.model=await kvGet('model','');settings.models=await kvGet('models',[]);
+  settings.allowNew=await kvGet('allowNew',true);settings.autoLinks=await kvGet('autoLinks',true);}
+
+/* ---------- 写真 ---------- */
+function loadImg(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob);const i=new Image();
+  i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('画像を読み込めませんでした'))};i.src=u;});}
+async function resize(blob,max){const i=await loadImg(blob);const s=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);
+  c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('画像の変換に失敗')),'image/jpeg',0.85));}
+const b64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(blob);});
+async function photoBlob(id){const p=await get('photos',id);return p?new Blob([p.data],{type:p.type}):null;}
+async function photoURL(id){if(urlCache.has(id))return urlCache.get(id);const b=await photoBlob(id);if(!b)return '';const u=URL.createObjectURL(b);urlCache.set(id,u);return u;}
+
+/* ---------- カテゴリ（本） ---------- */
+async function addCategory(name){
+  const all=await getAll('categories');const cats=all.filter(c=>!c.deleted);
+  const ex=cats.find(c=>c.name.trim().toLowerCase()===name.trim().toLowerCase());
+  if(ex)return ex;
+  const used=new Set(cats.map(c=>c.ci));let ci=0;while(used.has(ci)&&ci<COLORS.length-1)ci++;
+  if(used.has(ci))ci=all.length%COLORS.length;
+  const c={id:uid(),name:name.trim(),ci,pinned:false,createdAt:now(),updatedAt:now(),deleted:false};
+  await put('categories',c);return c;}
+async function ensureColors(){for(const c of await getAll('categories'))if(c.ci===undefined){
+  let h=0;for(const ch of c.id)h=(h*31+ch.charCodeAt(0))>>>0;c.ci=h%COLORS.length;c.pinned=!!c.pinned;await put('categories',c);}}
 const colorOf=c=>c?COLORS[(c.ci||0)%COLORS.length]:UNCAT;
+
+/* ---------- 小物 ---------- */
 let tt;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
 function showModal(mode,html){modalMode=mode;$('#sheet').innerHTML=html;$('#modal').classList.remove('hidden');$('#plus').classList.toggle('open',mode==='compose');}
-async function closeModal(rerender){modalMode=null;$('#modal').classList.add('hidden');$('#sheet').innerHTML='';$('#plus').classList.remove('open');if(rerender)await render();}
-function dayLabel(iso){const d=new Date(iso),t=new Date();const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(t.getFullYear(),t.getMonth(),t.getDate());const diff=Math.round((b-a)/86400000);return diff===0?'今日':diff===1?'昨日':`${d.getMonth()+1}月${d.getDate()}日`;}
-async function loadAll(){const memos=(await getAll('memos')).filter(m=>!m.deleted).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));const cats=(await getAll('categories')).filter(c=>!c.deleted);const valid=new Set(cats.map(c=>c.id));const catOf=m=>valid.has(m.categoryId)?m.categoryId:null;const links=(await getAll('links')).filter(l=>!l.dismissed).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));return{memos,cats,catOf,links};}
-function bookHTML(c,count,tabs){const col=colorOf(c);const id=c?c.id:'';const name=c?c.name:'未分類';const w=Math.max(44,Math.min(44+count*2.4,96));let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))>>>0;const ht=118+(h%26);const cls=(bumpIds.has(id)?' bump':'')+(popIds.has(id)?' pop':'');const tabHTML=tabs.slice(0,Math.floor((w-6)/18)).map((t,i)=>`<span class="tab${t.fresh?' shine':''}" data-act="link" data-id="${t.id}" style="left:${4+i*18}px" aria-label="しおり${t.n}">${t.n}</span>`).join('');return `<div class="bk${cls}" data-act="go" data-v="cat:${id}" style="width:${w}px;height:${ht}px;--b:${col.b};--l:${col.l};--d:${col.d};--i:${col.i}"><span class="bl"></span><span class="bd"></span><span class="bt"></span><span class="g" style="top:12px"></span><span class="g" style="top:16px"></span><span class="g" style="bottom:18px"></span><span class="g" style="bottom:14px"></span>${c&&c.pinned?' <span class="pin"></span>':''}<span class="t">${esc(name)}</span><span class="n">${count}</span>${tabHTML}</div>`;}
-function shelves(items,addSlot){const max=Math.max(200,($('#main').clientWidth||340)-40);const rows=[[]];let w=0;const all=[...items];if(addSlot)all.push({add:true});for(const it of all){const bw=(it.add?44:Math.max(44,Math.min(44+it.count*2.4,96)))+4;if(w+bw>max&&rows[rows.length-1].length){rows.push([]);w=0;}rows[rows.length-1].push(it);w+=bw;}return rows.map(r=>`<div class="wall">${r.map(it=>it.add?`<div class="bk add" data-act="addbook" style="width:44px;height:118px" aria-label="本を追加">+</div>`:bookHTML(it.c,it.count,it.tabs)).join('')}</div><div class="plank"></div>`).join('');}
-async function homeHTML(){const{memos,cats,catOf,links}=await loadAll();const count=new Map(),last=new Map();for(const m of memos){const k=catOf(m)||'';count.set(k,(count.get(k)||0)+1);const t=m.updatedAt||m.createdAt;if(!last.has(k)||last.get(k)<t)last.set(k,t);}const memoCat=new Map(memos.map(m=>[m.id,catOf(m)||'']));const tabsOf=new Map();for(const l of links){const cs=new Set([memoCat.get(l.a),memoCat.get(l.b)].filter(x=>x!==undefined));for(const k of cs){if(!tabsOf.has(k))tabsOf.set(k,[]);tabsOf.get(k).push({id:l.id,n:tabsOf.get(k).length+1,fresh:!!l.isNew&&!l.shown});}}const item=c=>{const k=c?c.id:'';return{c,count:count.get(k)||0,tabs:tabsOf.get(k)||[]};};const pinned=cats.filter(c=>c.pinned).sort((a,b)=>a.name.localeCompare(b.name,'ja')).map(item);const rest=cats.filter(c=>!c.pinned).map(item);if(count.get(''))rest.push(item(null));rest.sort((a,b)=>{const la=last.get(a.c?a.c.id:'')||'',lb=last.get(b.c?b.c.id:'')||'';return lb.localeCompare(la);});let h='';if(!memos.length&&!cats.length)h+=`<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:600">最初のメモを書いてみましょう</div></div>`;if(pinned.length)h+=`<div class="sec">ピン止め（毎日見る本）</div>`+shelves(pinned,false);h+=`<div class="sec">本棚</div>`+shelves(rest,true);if(memos.length){h+=`<div class="sec">すべてのメモ</div>`;const cmap=new Map(cats.map(c=>[c.id,c]));h+=(await Promise.all(memos.map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}return h;}
-async function memoCard(m,cat){const col=colorOf(cat);const title=m.title||((m.raw||'').split('\n')[0]||'写真メモ').slice(0,40);const badge=m.status==='pending'?'<span class="chip pend">未整理</span>':m.status==='error'?'<span class="chip pend">エラー</span>':'';const gm=(m.geminiNotes||[]).length?`<span class="chip gm">✦ ${(m.geminiNotes||[]).length}</span>`:'';const ph=(m.photoIds||[]).length?`<span class="sub">📷${(m.photoIds||[]).length}</span>`:'';const sub=m.text?oneLine(m.text):'';return `<div class="mc${popIds.has(m.id)?' pop':''}" data-act="open" data-id="${m.id}" style="border-color:${col.b}"><span class="dot" style="background:${col.b};border-color:${col.d}"></span><div class="mn"><div class="mt">${esc(title)}</div>${sub&&sub!==title?`<div class="ms">${esc(sub)}</div>`:''}</div>${ph}${gm}${badge}</div>`;}
-async function bookPageHTML(id){const{memos,cats,catOf}=await loadAll();const c=id?cats.find(x=>x.id===id):null;if(id&&!c)return'<p>この本は見つかりません</p>';const col=colorOf(c);const list=memos.filter(m=>(catOf(m)||'')===id);let h=`<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 本棚</button></div><div class="card" style="display:flex;gap:12px;align-items:center;border-color:${col.b}"><div class="grow"><div style="font-size:20px;font-weight:700">${esc(c?c.name:'未分類')}</div><div class="sub">メモ ${list.length}件</div></div></div>`;if(c)h+=`<div class="row" style="margin:-2px 0 12px"><button class="btn sm${c.pinned?'':' pri'}" data-act="pin" data-id="${c.id}">${c.pinned?'ピン止めを外す':'ピン止めして上の段へ'}</button><button class="btn sm" data-act="renamecat" data-id="${c.id}">名前を変える</button><button class="btn sm danger" data-act="delcat" data-id="${c.id}">本を削除</button></div>`;if(!list.length)return h+'<p class="sub">この本にはまだメモがありません。</p>';let lastDay='';for(const m of list){const d=dayLabel(m.createdAt);if(d!==lastDay){h+=`<div class="day">${d}</div>`;lastDay=d;}h+=await memoCard(m,c);}return h;}
-async function memoHTML(id){const m=await get('memos',id);if(!m||m.deleted)return'<p>見つかりません</p>';const cats=(await getAll('categories')).filter(c=>!c.deleted).sort((a,b)=>a.name.localeCompare(b.name,'ja'));const cur=cats.find(c=>c.id===m.categoryId)||null;const col=colorOf(cur);const opts=['<option value="">未分類</option>',...cats.map(c=>`<option value="${c.id}" ${c.id===m.categoryId?'selected':''}>${esc(c.name)}</option>`)].join('');const s={pending:'未整理',error:'エラー',done:'整理済み'}[m.status]||'';return `<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 戻る</button></div><div class="card" style="border-color:${col.b}"><div class="sub">${fmt(m.createdAt)} ・ ${s}</div><label class="f">タイトル</label><input type="text" id="e-title" value="${esc(m.title)}"><label class="f">本（カテゴリ）</label><select id="e-cat">${opts}</select><label class="f">整理された文章</label><textarea id="e-text" style="min-height:140px">${esc(m.text)}</textarea><details style="margin-top:12px"><summary>原文</summary><textarea id="e-raw" style="min-height:140px">${esc(m.raw)}</textarea></details><div class="row"><button class="btn pri" data-act="savememo" data-id="${m.id}">保存</button><button class="btn sm danger" data-act="delmemo" data-id="${m.id}">メモを削除</button></div></div>`;}
-function searchHTML(){return`<div class="sec" style="margin-top:4px">メモを探す</div><input type="search" id="q" placeholder="車、棚、歯医者…" autocomplete="off"><div id="sres" style="margin-top:12px"></div>`;}
-async function runSearch(){const q=($('#q')||{}).value?.trim().toLowerCase()||'';const out=$('#sres');if(!out)return;if(!q){out.innerHTML='<p class="sub">言葉を入れると探します。</p>';return;}const{memos,cats,catOf}=await loadAll();const cmap=new Map(cats.map(c=>[c.id,c]));const hits=memos.filter(m=>[m.title,m.text,m.raw].some(x=>String(x||'').toLowerCase().includes(q)));out.innerHTML=hits.length?(await Promise.all(hits.slice(0,80).map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join(''):'<p class="sub">見つかりませんでした。</p>';}
-async function marksHTML(){const{links}=await loadAll();let h=`<div class="sec" style="margin-top:4px">しおり一覧</div>`;if(!links.length)return h+'<p class="sub">まだしおりはありません。</p>';for(const l of links)h+=`<div class="linkc" data-act="link" data-id="${l.id}"><strong>${esc(l.title)}</strong><div class="sub">${esc(l.text)}</div></div>`;return h;}
-async function settingsHTML(){const memos=(await getAll('memos')).filter(m=>!m.deleted);return`<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 戻る</button><strong>設定</strong></div><div class="card"><label class="f">Gemini APIキー</label><input type="password" id="s-key" value="${esc(settings.apiKey)}"><label class="f">使うモデル</label><input type="text" id="s-model" value="${esc(settings.model)}"><div class="row"><button class="btn pri" data-act="savesettings">保存</button></div><p class="sub">メモ ${memos.length}件</p></div>`;}
-async function updateStatus(){const memos=(await getAll('memos')).filter(m=>!m.deleted);const pend=memos.filter(m=>m.status==='pending').length,err=memos.filter(m=>m.status==='error').length;const s=[navigator.onLine?'オンライン':'オフライン（書いたものは保存されています）'];if(pend)s.push(`未整理 ${pend}件`);if(err)s.push(`エラー ${err}件`);$('#status').textContent=s.join(' ・ ');}
-async function render(){const v=view;if(isListView(v))lastList=v;$('#gbtn').classList.toggle('dim',!v.startsWith('memo:'));$('#nb-home').classList.toggle('on',v==='home'||v.startsWith('cat:'));$('#nb-search').classList.toggle('on',v==='search');$('#nb-marks').classList.toggle('on',v==='marks');let html='';if(v==='home')html=await homeHTML();else if(v.startsWith('cat:'))html=await bookPageHTML(v.slice(4));else if(v.startsWith('memo:'))html=await memoHTML(v.slice(5));else if(v==='search')html=searchHTML();else if(v==='marks')html=await marksHTML();else if(v==='settings')html=await settingsHTML();if(view===v){$('#main').innerHTML=html;if(v==='search')runSearch();}await updateStatus();}
-function openCompose(){showModal('compose',`<div class="mh"><strong>新しいメモ</strong><button class="x" data-act="close">×</button></div><textarea id="input" placeholder="なんでも書く…" style="min-height:160px"></textarea><div class="row"><button class="btn pri" data-act="savenew">保存</button></div>`);const ta=$('#input');ta.value=draft;ta.focus();}
-async function saveNew(){const raw=$('#input').value.trim();if(!raw){toast('メモを入力してください');return;}await put('memos',{id:uid(),createdAt:now(),updatedAt:now(),raw,title:'',text:'',categoryId:null,catManual:false,photoIds:[],status:'done',error:'',deleted:false,detail:null});draft='';await kvSet('draft','');await closeModal(true);toast('保存しました');}
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;e.stopPropagation();const a=t.dataset.act,id=t.dataset.id;try{switch(a){case'go':view=t.dataset.v;if(modalMode)await closeModal(false);break;case'open':view='memo:'+id;break;case'back':view=lastList;break;case'close':await closeModal(false);return;case'compose':openCompose();return;case'savenew':await saveNew();return;case'gemini':toast('メモ画面を開いてから使ってください');return;case'pin':{const c=await get('categories',id);c.pinned=!c.pinned;c.updatedAt=now();await put('categories',c);break;}case'renamecat':{const c=await get('categories',id);const n=prompt('新しい名前',c.name);if(n&&n.trim()){c.name=n.trim();c.updatedAt=now();await put('categories',c);}break;}case'delcat':{const c=await get('categories',id);if(!confirm(`「${c.name}」の本を削除しますか？`))return;c.deleted=true;c.updatedAt=now();await put('categories',c);for(const m of await getAll('memos'))if(m.categoryId===id){m.categoryId=null;await put('memos',m);}view='home';break;}case'addbook':{const n=prompt('新しい本の名前');if(n&&n.trim())await addCategory(n.trim());break;}case'savememo':{const m=await get('memos',id);const nc=$('#e-cat').value||null;if(nc!==(m.categoryId||null))m.catManual=true;m.categoryId=nc;m.title=$('#e-title').value.trim();m.text=$('#e-text').value;m.raw=$('#e-raw').value;m.updatedAt=now();await put('memos',m);view=lastList;toast('保存しました');break;}case'delmemo':{if(!confirm('このメモを削除しますか？'))return;const m=await get('memos',id);m.deleted=true;m.updatedAt=now();await put('memos',m);view=lastList;break;}case'savesettings':settings.apiKey=$('#s-key').value.trim();settings.model=$('#s-model').value.trim();await kvSet('apiKey',settings.apiKey);await kvSet('model',settings.model);toast('保存しました');break;default:return;}await render();if(['open','back','go'].includes(a))window.scrollTo(0,0);}catch(err){alert(err.message||String(err));}});
-document.addEventListener('input',e=>{if(e.target.id==='input'){draft=e.target.value;kvSet('draft',draft);}if(e.target.id==='q')runSearch();});
-(async()=>{db=await openDB();await loadSettings();await ensureColors();draft=await kvGet('draft','');await render();})();
+async function closeModal(rerender){
+  if(modalMode==='paste'){const p=await kvGet('gemPending',null);if(p){p.snoozed=true;await kvSet('gemPending',p);}}
+  modalMode=null;$('#modal').classList.add('hidden');$('#sheet').innerHTML='';$('#plus').classList.remove('open');
+  if(rerender)await render();}
+function dayLabel(iso){const d=new Date(iso),t=new Date();const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const diff=Math.round((b-a)/86400000);return diff===0?'今日':diff===1?'昨日':`${d.getMonth()+1}月${d.getDate()}日`;}
+
+/* ---------- データの集計 ---------- */
+async function loadAll(){
+  const memos=(await getAll('memos')).filter(m=>!m.deleted).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  const cats=(await getAll('categories')).filter(c=>!c.deleted);
+  const valid=new Set(cats.map(c=>c.id));
+  const catOf=m=>valid.has(m.categoryId)?m.categoryId:null;
+  const links=(await getAll('links')).filter(l=>!l.dismissed).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+  return {memos,cats,catOf,links};}
+
+/* ---------- 画面：本棚 ---------- */
+function bookHTML(c,count,tabs){
+  const col=colorOf(c);const id=c?c.id:'';const name=c?c.name:'未分類';
+  const w=Math.max(44,Math.min(44+count*2.4,96));
+  let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))>>>0;const ht=118+(h%26);
+  const cls=(bumpIds.has(id)?' bump':'')+(popIds.has(id)?' pop':'');
+  const tabHTML=tabs.slice(0,Math.floor((w-6)/18)).map((t,i)=>`<span class="tab${t.fresh?' shine':''}" data-act="link" data-id="${t.id}" style="left:${4+i*18}px" aria-label="しおり${t.n}">${t.n}</span>`).join('');
+  return `<div class="bk${cls}" data-act="go" data-v="cat:${id}" style="width:${w}px;height:${ht}px;--b:${col.b};--l:${col.l};--d:${col.d};--i:${col.i}">
+    <span class="bl"></span><span class="bd"></span><span class="bt"></span>
+    <span class="g" style="top:12px"></span><span class="g" style="top:16px"></span><span class="g" style="bottom:18px"></span><span class="g" style="bottom:14px"></span>
+    ${c&&c.pinned?'<span class="pin"></span>':''}<span class="t">${esc(name)}</span><span class="n">${count}</span>${tabHTML}</div>`;}
+function shelves(items,addSlot){
+  const max=Math.max(200,($('#main').clientWidth||340)-40);
+  const rows=[[]];let w=0;
+  const all=[...items];if(addSlot)all.push({add:true});
+  for(const it of all){const bw=(it.add?44:Math.max(44,Math.min(44+it.count*2.4,96)))+4;
+    if(w+bw>max&&rows[rows.length-1].length){rows.push([]);w=0;}rows[rows.length-1].push(it);w+=bw;}
+  return rows.map(r=>`<div class="wall">${r.map(it=>it.add?`<div class="bk add" data-act="addbook" style="width:44px;height:118px" aria-label="本を追加">+</div>`:bookHTML(it.c,it.count,it.tabs)).join('')}</div><div class="plank"></div>`).join('');}
+async function homeHTML(){
+  const {memos,cats,catOf,links}=await loadAll();
+  const count=new Map(),last=new Map();
+  for(const m of memos){const k=catOf(m)||'';count.set(k,(count.get(k)||0)+1);const t=m.updatedAt||m.createdAt;if(!last.has(k)||last.get(k)<t)last.set(k,t);}
+  // しおりの付箋を本ごとに
+  const memoCat=new Map(memos.map(m=>[m.id,catOf(m)||'']));
+  const tabsOf=new Map();const fresh=[];
+  links.forEach((l,i)=>{const n=i+1;const isFresh=l.isNew&&!l.shown;if(isFresh)fresh.push(l);
+    const cs=new Set([memoCat.get(l.a),memoCat.get(l.b)].filter(x=>x!==undefined));
+    for(const k of cs){if(!tabsOf.has(k))tabsOf.set(k,[]);tabsOf.get(k).push({id:l.id,n,fresh:isFresh});}});
+  for(const l of fresh){l.shown=true;await put('links',l);}
+  const item=c=>{const k=c?c.id:'';return {c,count:count.get(k)||0,tabs:tabsOf.get(k)||[]};};
+  const pinned=cats.filter(c=>c.pinned).sort((a,b)=>a.name.localeCompare(b.name,'ja')).map(item);
+  const rest=cats.filter(c=>!c.pinned).map(item);
+  if(count.get(''))rest.push(item(null));
+  rest.sort((a,b)=>{const la=last.get(a.c?a.c.id:'')||'',lb=last.get(b.c?b.c.id:'')||'';return lb.localeCompare(la);});
+  let h='';
+  if(!memos.length&&!cats.length)h+=`<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:600">最初のメモを書いてみましょう</div><div class="sub" style="margin-top:4px">下の＋から。書いた内容に合わせて、AIが本を作って並べます。</div></div>`;
+  if(pinned.length)h+=`<div class="sec">ピン止め（毎日見る本）</div>`+shelves(pinned,false);
+  h+=`<div class="sec">本棚</div>`+shelves(rest,true);
+  if(memos.length){h+=`<div class="sec">すべてのメモ</div>`;
+    const cmap=new Map(cats.map(c=>[c.id,c]));
+    h+=(await Promise.all(memos.map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}
+  return h;}
+
+async function memoCard(m,cat){
+  const col=colorOf(cat);
+  const title=m.title||((m.raw||'').split('\n')[0]||'写真メモ').slice(0,40);
+  const badge=m.status==='pending'?'<span class="chip pend">未整理</span>':m.status==='error'?'<span class="chip pend">エラー</span>':'';
+  const gm=(m.geminiNotes||[]).length?`<span class="chip gm">✦ ${(m.geminiNotes||[]).length}</span>`:'';
+  const ph=(m.photoIds||[]).length?`<span class="sub">📷${(m.photoIds||[]).length}</span>`:'';
+  const sub=m.text?oneLine(m.text):'';
+  return `<div class="mc${popIds.has(m.id)?' pop':''}" data-act="open" data-id="${m.id}" style="border-color:${col.b}">
+    <span class="dot" style="background:${col.b};border-color:${col.d}"></span>
+    <div class="mn"><div class="mt">${esc(title)}</div>${sub&&sub!==title?`<div class="ms">${esc(sub)}</div>`:''}</div>${ph}${gm}${badge}</div>`;}
+
+/* ---------- 画面：本の中 ---------- */
+async function bookPageHTML(id){
+  const {memos,cats,catOf}=await loadAll();
+  const c=id?cats.find(x=>x.id===id):null;
+  if(id&&!c)return '<p>この本は見つかりません</p>';
+  const col=colorOf(c);const list=memos.filter(m=>(catOf(m)||'')===id);
+  let h=`<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 本棚</button></div>
+  <div class="card" style="display:flex;gap:12px;align-items:center;border-color:${col.b}">
+    <span style="width:22px;height:56px;border-radius:3px;background:${col.b};border-left:4px solid ${col.l};border-right:4px solid ${col.d}"></span>
+    <div class="grow"><div style="font-size:20px;font-weight:700">${esc(c?c.name:'未分類')}</div><div class="sub">メモ ${list.length}件</div></div></div>`;
+  if(c)h+=`<div class="row" style="margin:-2px 0 12px">
+    <button class="btn sm${c.pinned?'':' pri'}" data-act="pin" data-id="${c.id}">${c.pinned?'ピン止めを外す':'ピン止めして上の段へ'}</button>
+    <button class="btn sm" data-act="renamecat" data-id="${c.id}">名前を変える</button>
+    <button class="btn sm danger" data-act="delcat" data-id="${c.id}">本を削除</button></div>`;
+  if(!list.length)return h+'<p class="sub">この本にはまだメモがありません。</p>';
+  let lastDay='';
+  for(const m of list){const d=dayLabel(m.createdAt);if(d!==lastDay){h+=`<div class="day">${d}</div>`;lastDay=d;}h+=await memoCard(m,c);}
+  return h;}
+
+/* ---------- 画面：メモの中 ---------- */
+function notesHTML(m){
+  const notes=m.geminiNotes||[];if(!notes.length)return '';
+  return `<label class="f">Geminiメモ・しおり</label>`+notes.map(n=>`<div class="gnote">
+    <div>${esc(n.summary)}${n.url?` <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(shortUrl(n.url))}</a>`:''}</div>
+    <details><summary>${fmt(n.at)} ・ ${n.source==='app'?'Geminiアプリ':n.source==='link'?'しおり':'すぐ答える'}${n.question?' ・ 質問を見る':''}</summary>
+      ${n.question?`<div class="pre">質問：${esc(n.question)}</div>`:''}${n.answer?`<div class="ans">${esc(n.answer)}</div>`:''}
+      <div class="row"><button class="btn sm danger" data-act="g-del" data-id="${m.id}" data-n="${n.id}">これを削除</button></div>
+    </details></div>`).join('');}
+async function memoHTML(id){
+  const m=await get('memos',id);if(!m||m.deleted)return '<p>見つかりません</p>';
+  const cats=(await getAll('categories')).filter(c=>!c.deleted).sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+  const cur=cats.find(c=>c.id===m.categoryId)||null;const col=colorOf(cur);
+  const imgs=(await Promise.all((m.photoIds||[]).map(photoURL))).filter(Boolean).map(u=>`<img src="${u}" alt="">`).join('');
+  const opts=['<option value="">未分類</option>',...cats.map(c=>`<option value="${c.id}" ${c.id===m.categoryId?'selected':''}>${esc(c.name)}</option>`)].join('');
+  const s={pending:'未整理',error:'エラー',done:'整理済み'}[m.status]||'';
+  const p=await kvGet('gemPending',null);
+  const banner=p&&p.memoId===m.id?`<div class="banner"><span class="grow">Geminiの答え待ち：「${esc(p.question)}」</span><button class="btn sm" data-act="g-resume">貼り付ける</button></div>`:'';
+  return `<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 戻る</button></div>
+  ${banner}
+  <div class="card" style="border-color:${col.b}">
+    <div class="sub">${fmt(m.createdAt)} ・ ${s}</div>
+    ${m.status==='error'?`<p class="sub">${esc(m.error)}</p>`:''}
+    <label class="f">タイトル</label><input type="text" id="e-title" value="${esc(m.title)}">
+    <label class="f">本（カテゴリ）</label><select id="e-cat">${opts}</select>
+    <label class="f">整理された文章</label><textarea id="e-text" style="min-height:140px">${esc(m.text)}</textarea>
+    ${notesHTML(m)}
+    ${imgs?`<div class="photos">${imgs}</div>`:''}
+    <details style="margin-top:12px"><summary>原文</summary><textarea id="e-raw" style="min-height:140px">${esc(m.raw)}</textarea></details>
+    ${m.groupRaw?`<details style="margin-top:8px"><summary>分ける前のメモ全体</summary><div class="pre">${esc(m.groupRaw)}</div></details>`:''}
+    <div class="row"><button class="btn pri" data-act="savememo" data-id="${m.id}">保存</button><button class="btn" data-act="reorg" data-id="${m.id}">AIで整理し直す</button></div>
+    <div class="row" style="margin-top:20px"><button class="btn sm danger" data-act="delmemo" data-id="${m.id}">メモを削除</button></div>
+  </div>`;}
+
+/* ---------- 画面：検索 ---------- */
+function searchHTML(){return `<div class="sec" style="margin-top:4px">メモを探す</div>
+  <input type="search" id="q" placeholder="車、棚、歯医者…" autocomplete="off">
+  <div id="sres" style="margin-top:12px"></div>`;}
+async function runSearch(){
+  const q=($('#q')||{}).value?.trim().toLowerCase()||'';const out=$('#sres');if(!out)return;
+  if(!q){out.innerHTML='<p class="sub">言葉を入れると、タイトル・本文・原文から探します。</p>';return;}
+  const {memos,cats,catOf}=await loadAll();const cmap=new Map(cats.map(c=>[c.id,c]));
+  const hits=memos.filter(m=>[m.title,m.text,m.raw].some(x=>String(x||'').toLowerCase().includes(q)));
+  out.innerHTML=hits.length?(await Promise.all(hits.slice(0,80).map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join(''):'<p class="sub">見つかりませんでした。</p>';}
+
+/* ---------- 画面：しおり一覧 ---------- */
+async function marksHTML(){
+  const {memos,cats,catOf,links}=await loadAll();
+  const mmap=new Map(memos.map(m=>[m.id,m]));const cmap=new Map(cats.map(c=>[c.id,c]));
+  let h=`<div class="sec" style="margin-top:4px">しおり一覧</div>
+  <div class="card"><div class="sub">AIがメモ同士の共通点を見つけると、本に黄色い付箋が付きます。${settings.autoLinks?'1日1回、自動で探します。':''}</div>
+  <div class="row"><button class="btn pri" data-act="findlinks">${linking?'探しています…':'今すぐ共通点を探す'}</button></div></div>`;
+  if(!links.length)return h+'<p class="sub" style="margin:8px">まだしおりはありません。メモが増えると見つかりやすくなります。</p>';
+  links.forEach((l,i)=>{const a=mmap.get(l.a),b=mmap.get(l.b);if(!a||!b)return;
+    const ca=colorOf(cmap.get(catOf(a))||null),cb=colorOf(cmap.get(catOf(b))||null);
+    h+=`<div class="linkc${popIds.has(l.id)?' pop':''}" data-act="link" data-id="${l.id}">
+      <div style="display:flex;align-items:center;gap:8px"><span class="tab" style="position:static;height:24px;border-radius:4px;padding-top:3px">${i+1}</span>
+      <span style="font-weight:700;flex:1">${esc(l.title)}</span>${l.isNew?'<span class="chip" style="background:var(--acc);color:#fff">新着</span>':''}${l.kept?'<span class="chip gm">残した</span>':''}</div>
+      <div class="row" style="margin-top:8px"><span class="chip" style="background:${ca.b};color:${ca.i}">${esc(a.title||'メモ')}</span><span class="chip" style="background:${cb.b};color:${cb.i}">${esc(b.title||'メモ')}</span></div></div>`;});
+  return h;}
+
+/* ---------- 画面：設定 ---------- */
+async function settingsHTML(){
+  const memos=(await getAll('memos')).filter(m=>!m.deleted);
+  const persisted=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false;
+  const models=settings.models.length?settings.models:(settings.model?[settings.model]:[]);
+  const opts=models.map(n=>`<option ${n===settings.model?'selected':''}>${esc(n)}</option>`).join('')||'<option value="">（キーを保存すると表示されます）</option>';
+  return `<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 戻る</button><strong>設定</strong></div>
+  <div class="card">
+    <label class="f" style="margin-top:0">Gemini APIキー（このiPhoneの中だけに保存されます）</label>
+    <input type="password" id="s-key" value="${esc(settings.apiKey)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="row"><button class="btn pri" data-act="savekey">保存してモデル一覧を取得</button></div>
+    <label class="f">使うモデル</label><select id="s-model">${opts}</select>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:14px;min-height:44px"><input type="checkbox" id="s-allownew" ${settings.allowNew?'checked':''} style="width:22px;height:22px">合う本がない時、AIが新しい本を作ってよい</label>
+    <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="s-autolinks" ${settings.autoLinks?'checked':''} style="width:22px;height:22px">しおり（共通点）を1日1回自動で探す</label>
+    <div class="row"><button class="btn" data-act="savesettings">設定を保存</button><button class="btn" data-act="runnow">今すぐ整理</button></div>
+  </div>
+  <div class="card"><label class="f" style="margin-top:0">バックアップ</label>
+    <div class="row"><button class="btn" data-act="export">書き出し</button><label class="btn">読み込み<input type="file" id="s-import" accept="application/json,.json" hidden></label></div>
+    <p class="sub">メモ ${memos.length}件 ・ 保存領域の保護: ${persisted?'有効':'未確認'}</p></div>`;}
+
+/* ---------- 描画 ---------- */
+async function updateStatus(){
+  const memos=(await getAll('memos')).filter(m=>!m.deleted);
+  const pend=memos.filter(m=>m.status==='pending').length,err=memos.filter(m=>m.status==='error').length;
+  const s=[navigator.onLine?'オンライン':'オフライン（書いたものは保存されています）'];
+  if(!settings.apiKey)s.push('APIキー未設定（右上の歯車から）');
+  if(pend)s.push(`未整理 ${pend}件`);if(err)s.push(`エラー ${err}件`);
+  if(processing)s.push('整理中…');if(linking)s.push('しおりを探しています…');if(quotaHit)s.push('AIの利用上限。しばらく後に再開します');
+  $('#status').textContent=s.join(' ・ ');
+  const nNew=(await getAll('links')).filter(l=>!l.dismissed&&l.isNew).length;
+  const bd=$('#badge');bd.textContent=nNew||'';bd.style.display=nNew?'flex':'none';}
+async function render(){
+  const v=view;
+  if(isListView(v))lastList=v;
+  $('#gbtn').classList.toggle('dim',!v.startsWith('memo:'));
+  $('#nb-home').classList.toggle('on',v==='home'||v.startsWith('cat:'));
+  $('#nb-search').classList.toggle('on',v==='search');
+  $('#nb-marks').classList.toggle('on',v==='marks');
+  let html='';
+  if(v==='home')html=await homeHTML();
+  else if(v.startsWith('cat:'))html=await bookPageHTML(v.slice(4));
+  else if(v.startsWith('memo:'))html=await memoHTML(v.slice(5));
+  else if(v==='search')html=searchHTML();
+  else if(v==='marks')html=await marksHTML();
+  else if(v==='settings')html=await settingsHTML();
+  if(view===v){$('#main').innerHTML=html;if(v==='search'){runSearch();}}
+  bumpIds=new Set();popIds=new Set();
+  await updateStatus();}
+async function refresh(){
+  const a=document.activeElement;
+  const editing=a&&$('#main').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);
+  if(editing||!isListView(view)||modalMode)await updateStatus();else await render();}
+
+/* ---------- Gemini API ---------- */
+async function fetchModels(key){
+  const r=await fetch(`${API}/models?pageSize=1000&key=${encodeURIComponent(key)}`);
+  if(!r.ok)throw new Error(`モデル一覧を取得できません (${r.status})：キーを確認してください`);
+  const j=await r.json();
+  return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
+    .map(m=>m.name.replace('models/','')).filter(n=>/gemini/.test(n)&&!/(tts|image|live|audio|embedding|robotics|computer)/.test(n));}
+function pickDefault(list){
+  const ver=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0);
+  const stable=list.filter(n=>/^gemini-[\d.]+-flash$/.test(n)).sort((a,b)=>ver(b)-ver(a));
+  if(stable.length)return stable[0];
+  const any=list.filter(n=>/flash/.test(n)&&!/lite/.test(n)).sort((a,b)=>ver(b)-ver(a));
+  return any[0]||list[0]||'';}
+async function callGemini(parts,json){
+  const r=await fetch(`${API}/models/${settings.model}:generateContent?key=${encodeURIComponent(settings.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:json?{responseMimeType:'application/json',temperature:0.2}:{temperature:0.3}})});
+  if(!r.ok){const e=new Error(`AIエラー ${r.status}: ${(await r.text()).slice(0,200)}`);e.status=r.status;throw e;}
+  const j=await r.json();
+  return (j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');}
+function parseJSON(txt){try{return JSON.parse(String(txt).replace(/^```(?:json)?\s*|\s*```$/g,'').trim());}
+  catch(_){const e=new Error('AIの返答を読み取れませんでした');e.status='parse';throw e;}}
+
+/* ---------- 自動整理（語尾で分類・分割） ---------- */
+function buildPrompt(raw,catNames,nPhotos){
+  return `あなたは個人メモの整理係です。次のメモ（と添付写真）を読み、JSONだけを返してください。
+
+## 分け方
+- 1つのメモに別々の事柄が複数書かれていたら、事柄ごとに別の項目に分ける。事柄が1つなら項目も1つ。
+- 1つの事柄について説明が続いているだけなら分けない。
+
+## カテゴリの決め方（最重要）
+- カテゴリは「何についてか（名詞・話題）」ではなく、「書いた人がそれをどうしたいか・どうしたか」という意図で決める。文末・語尾を必ず読む。
+  例: 「車が欲しい」→欲しいもの ／ 「棚を作りたい」→作りたいもの ／ 「車を買った」→買ったもの ／ 「歯医者を予約する」→やること ／ 「〜したらいいかも」→アイデア ／ 「〜に行きたい」→行きたい場所
+- 同じ「車」でも、語尾が違えば別のカテゴリになる。
+- 「車」だけのように意図が読み取れない場合は、無理に決めず category と newCategory を両方空にする。
+
+## 返す形式
+{"items":[{"raw":"","title":"","text":"","category":"","newCategory":"","photos":[]}]}
+- raw: その項目に当たる原文の部分を、そのまま抜き出す
+- title: 内容がひと目でわかる短いタイトル（20文字以内）。意図がわかる形にする（例: 「車が欲しい」）
+- text: 原文の意味と意図（欲しい・したい・した 等）を変えずに、読みやすく整理した文章。原文にない事実は足さない。英語の専門用語や固有名詞はそのまま残す。写真だけの場合は写真の内容を簡潔に書く。
+- category: 既存カテゴリの中に意図が合うものがあれば、その名前をそのまま書く。既存カテゴリ: ${catNames}
+- newCategory: ${settings.allowNew?'既存カテゴリに意図が合うものがない場合だけ、意図を表す短いカテゴリ名（例: 欲しいもの、作りたいもの、やること、行きたい場所、アイデア）を書き、categoryは空にする。':'常に空にする。'}
+- photos: ${nPhotos?`添付写真（0から始まる番号、全${nPhotos}枚）のうち、この項目に関係する写真の番号`:'写真はないので空の配列'}
+
+## メモ原文
+${raw||'（文字なし・写真のみ）'}`;}
+
+async function organize(m){
+  const cats=(await getAll('categories')).filter(c=>!c.deleted);
+  const catNames=cats.map(c=>`「${c.name}」`).join('、')||'（まだなし）';
+  const photoIds=m.photoIds||[];
+  const parts=[{text:buildPrompt(m.raw,catNames,Math.min(photoIds.length,4))}];
+  for(const pid of photoIds.slice(0,4)){const b=await photoBlob(pid);if(b){const small=await resize(b,768);parts.push({inlineData:{mimeType:'image/jpeg',data:await b64(small)}});}}
+  const out=parseJSON(await callGemini(parts,true));
+  let items=Array.isArray(out.items)?out.items:(Array.isArray(out)?out:[out]);
+  items=items.filter(it=>it&&(String(it.title||'').trim()||String(it.text||'').trim()));
+  if(!items.length){const e=new Error('AIの返答が空でした');e.status='parse';throw e;}
+
+  const cur=await get('memos',m.id);
+  if(!cur||cur.deleted||cur.raw!==m.raw||cur.status!=='pending')return;
+
+  const local=[...cats];
+  const find=n=>local.find(c=>c.name.trim().toLowerCase()===String(n||'').trim().toLowerCase());
+  async function resolveCat(it){
+    if(it.category&&find(it.category))return find(it.category).id;
+    const nc=String(it.newCategory||'').trim();
+    if(settings.allowNew&&nc){const ex=find(nc);if(ex)return ex.id;const c=await addCategory(nc.slice(0,20));local.push(c);popIds.add(c.id);return c.id;}
+    return null;}
+
+  const used=new Set();const plan=[];
+  for(const it of items){
+    const pids=(Array.isArray(it.photos)?it.photos:[]).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<photoIds.length).map(i=>photoIds[i]);
+    pids.forEach(p=>used.add(p));
+    plan.push({it,pids,catId:await resolveCat(it)});}
+  plan[0].pids=[...new Set([...plan[0].pids,...photoIds.filter(p=>!used.has(p))])];
+
+  const split=plan.length>1,fullRaw=cur.raw,base=Date.parse(cur.createdAt);
+  const p0=plan[0];
+  cur.title=String(p0.it.title||'').slice(0,60);cur.text=String(p0.it.text||'');
+  if(!cur.catManual)cur.categoryId=p0.catId;
+  cur.photoIds=p0.pids;
+  if(split){cur.groupRaw=fullRaw;cur.raw=String(p0.it.raw||'').trim()||fullRaw;}
+  cur.status='done';cur.error='';cur.updatedAt=now();
+  await put('memos',cur);bumpIds.add(cur.categoryId||'');
+  for(let i=1;i<plan.length;i++){
+    const p=plan[i];
+    await put('memos',{id:uid(),createdAt:new Date(base-i).toISOString(),updatedAt:now(),
+      raw:String(p.it.raw||'').trim(),title:String(p.it.title||'').slice(0,60),text:String(p.it.text||''),
+      categoryId:p.catId,catManual:false,photoIds:p.pids,status:'done',error:'',deleted:false,detail:null,
+      groupId:cur.id,groupRaw:fullRaw});
+    bumpIds.add(p.catId||'');}
+}
+
+async function processQueue(){
+  if(processing||quotaHit||!navigator.onLine||!settings.apiKey||!settings.model){await refresh();return;}
+  processing=true;await refresh();
+  try{
+    const list=(await getAll('memos')).filter(m=>!m.deleted&&m.status==='pending').sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+    for(const m of list){
+      try{await organize(m);}
+      catch(err){
+        if(err.status===429){quotaHit=true;setTimeout(()=>{quotaHit=false;processQueue();},10*60*1000);break;}
+        if(!err.status)break;
+        const cur=await get('memos',m.id);
+        if(cur&&cur.raw===m.raw){cur.status='error';cur.error=err.message;cur.updatedAt=now();await put('memos',cur);}
+      }
+      await refresh();await sleep(1500);
+    }
+  }finally{processing=false;await refresh();}
+  maybeFindLinks();}
+
+/* ---------- しおり（共通点さがし） ---------- */
+async function maybeFindLinks(){
+  if(!settings.autoLinks||quotaHit||processing)return;
+  if((await kvGet('lastLinkRun',''))===today())return;
+  findLinks(false);}
+async function findLinks(manual){
+  if(linking)return;
+  if(!navigator.onLine||!settings.apiKey||!settings.model){if(manual)toast('オンラインで、APIキーが必要です');return;}
+  const {memos,cats,catOf}=await loadAll();
+  const done=memos.filter(m=>m.status==='done').slice(0,120);
+  if(done.length<4){if(manual)toast('メモがもう少し増えると探せます');return;}
+  linking=true;await refresh();
+  try{
+    const cname=new Map(cats.map(c=>[c.id,c.name]));
+    const short=new Map();done.forEach((m,i)=>short.set('m'+(i+1),m.id));
+    const lines=done.map((m,i)=>`m${i+1} | ${cname.get(catOf(m))||'未分類'} | ${m.title||''}: ${oneLine(m.text||m.raw).slice(0,80)}`).join('\n');
+    const dis=new Set(await kvGet('dismissedPairs',[]));
+    const existing=new Set((await getAll('links')).map(l=>[l.a,l.b].sort().join('|')));
+    const prompt=`あなたは、ユーザーの個人メモを読み、本人がまだ気づいていない共通点やつながりを見つけるアシスタントです。JSONだけを返してください。
+形式: {"links":[{"a":"m番号","b":"m番号","title":"","text":""}]}
+- 違うカテゴリにあるメモ同士で、組み合わせると役に立つ、または新しい行動につながる共通点を最大3つ。
+- title: 共通点を表す短い見出し（15文字以内）
+- text: 具体的な提案を1〜2文。メモに書かれていない事実は断定しない。
+- こじつけになるなら出さない。0件でもよい。
+
+## メモ一覧（番号 | カテゴリ | タイトル: 内容）
+${lines}`;
+    const out=parseJSON(await callGemini([{text:prompt}],true));
+    let n=0;
+    for(const l of (Array.isArray(out.links)?out.links:[]).slice(0,3)){
+      const a=short.get(String(l.a||'').trim()),b=short.get(String(l.b||'').trim());
+      if(!a||!b||a===b)continue;const key=[a,b].sort().join('|');
+      if(dis.has(key)||existing.has(key))continue;
+      const lk={id:uid(),a,b,title:String(l.title||'共通点').slice(0,30),text:String(l.text||''),createdAt:now(),isNew:true,shown:false,kept:false,dismissed:false};
+      await put('links',lk);existing.add(key);popIds.add(lk.id);n++;}
+    await kvSet('lastLinkRun',today());
+    if(manual||n)toast(n?`しおりを${n}本はさみました`:'今回は共通点が見つかりませんでした');
+  }catch(e){if(manual)toast(e.status===429?'AIの利用上限です。あとで試してください':'うまく探せませんでした');}
+  finally{linking=false;await refresh();}}
+async function openLink(id){
+  const l=await get('links',id);if(!l)return;
+  const a=await get('memos',l.a),b=await get('memos',l.b);
+  const cats=(await getAll('categories')).filter(c=>!c.deleted);const cmap=new Map(cats.map(c=>[c.id,c]));
+  const ca=colorOf(a&&cmap.get(a.categoryId)||null),cb=colorOf(b&&cmap.get(b.categoryId)||null);
+  if(l.isNew){l.isNew=false;await put('links',l);updateStatus();}
+  showModal('link',`<div class="mh"><strong>しおり：${esc(l.title)}</strong><button class="x" data-act="close" aria-label="閉じる">×</button></div>
+   <div class="row" style="margin-top:0">
+    ${a?`<button class="btn sm" data-act="open-from-link" data-id="${a.id}" style="background:${ca.b};color:${ca.i};border-color:${ca.d}">${esc(a.title||'メモ')}</button>`:''}
+    ${b?`<button class="btn sm" data-act="open-from-link" data-id="${b.id}" style="background:${cb.b};color:${cb.i};border-color:${cb.d}">${esc(b.title||'メモ')}</button>`:''}</div>
+   <div class="ans" style="margin-top:14px;font-size:16px;line-height:1.7">${esc(l.text)}</div>
+   <div class="row" style="margin-top:16px">${l.kept?'<span class="sub grow">両方のメモに残してあります</span>':`<button class="btn pri grow" data-act="keeplink" data-id="${l.id}">メモに残す</button>`}<button class="btn grow" data-act="droplink" data-id="${l.id}">外す</button></div>
+   <p class="sub">「外す」と、同じ組み合わせは二度と出ません。</p>`);}
+
+/* ---------- 入力ポップアップ ---------- */
+function renderPending(){const el=$('#pending-photos');if(!el)return;
+  el.innerHTML=pendingFiles.map((f,i)=>`<img src="${URL.createObjectURL(f)}" data-act="rmphoto" data-i="${i}" alt="">`).join('');}
+function openCompose(){
+  showModal('compose',`<div class="mh"><strong>新しいメモ</strong><button class="x" data-act="close" aria-label="閉じる">×</button></div>
+  <textarea id="input" placeholder="なんでも書く…（まとめて貼り付けてもOK）" style="min-height:160px"></textarea>
+  <div id="pending-photos"></div>
+  <div class="row"><label class="btn">📷 写真<input id="photo" type="file" accept="image/*" multiple hidden></label><span class="grow"></span><button class="btn pri" data-act="savenew" style="min-width:110px">保存</button></div>
+  <p class="sub" style="margin-bottom:0">閉じても書きかけは残ります。</p>`);
+  const ta=$('#input');ta.value=draft;renderPending();ta.focus();}
+async function saveNew(){
+  const raw=$('#input').value.trim();
+  if(!raw&&!pendingFiles.length){toast('何か書くか写真を選んでください');return;}
+  try{
+    const id=uid(),photoIds=[];
+    for(const f of pendingFiles){const b=await resize(f,1600);const pid=uid();
+      await put('photos',{id:pid,memoId:id,type:'image/jpeg',data:await b.arrayBuffer()});photoIds.push(pid);}
+    await put('memos',{id,createdAt:now(),updatedAt:now(),raw,title:'',text:'',categoryId:null,catManual:false,photoIds,status:'pending',error:'',deleted:false,detail:null});
+    draft='';await kvSet('draft','');pendingFiles=[];popIds.add(id);
+    if(!isListView(view)||view==='marks')view='home';
+    await closeModal(true);toast('保存しました');processQueue();
+  }catch(err){alert('保存に失敗しました: '+err.message);}}
+
+/* ---------- Geminiに質問 ---------- */
+function memoContext(m,catName){
+  const prev=(m.geminiNotes||[]).map(n=>n.summary).join(' / ');
+  return `タイトル: ${m.title||''}\nカテゴリ: ${catName}\n内容: ${m.text||m.raw||''}${prev?`\nこれまでに分かったこと: ${prev}`:''}`;}
+async function openGemini(){
+  if(!view.startsWith('memo:')){toast('メモを開いてから押してください');return;}
+  const m=await get('memos',view.slice(5));if(!m)return;
+  const cats=(await getAll('categories')).filter(c=>!c.deleted);
+  const cn=(cats.find(c=>c.id===m.categoryId)||{}).name||'未分類';
+  gemCtx={memoId:m.id,title:m.title||(m.raw||'').slice(0,30),context:memoContext(m,cn)};
+  showModal('gemini',`<div class="mh"><strong>✦ Geminiに質問</strong><button class="x" data-act="close" aria-label="閉じる">×</button></div>
+  <div class="sub">対象：${esc(gemCtx.title)}</div>
+  <textarea id="g-q" placeholder="このメモについて聞きたいこと" style="margin-top:8px"></textarea>
+  <div class="err" id="g-err"></div>
+  <div class="row"><button class="btn pri" data-act="g-quick">すぐ答える</button><button class="btn" data-act="g-app">Geminiで深く調べる</button></div>
+  <p class="sub">すぐ答える：この場で回答し、アプリ内に残します。<br>深く調べる：Geminiアプリで検索も使って調べ、チャットのURLを残せます。</p>
+  <div id="g-out"></div>`);}
+async function gemQuick(){
+  const q=$('#g-q').value.trim(),err=$('#g-err');
+  if(!q){err.textContent='聞きたいことを入力してください';return;}
+  if(!navigator.onLine){err.textContent='オフラインです。オンラインのときに使えます';return;}
+  if(!settings.apiKey||!settings.model){err.textContent='右上の歯車でAPIキーを設定してください';return;}
+  err.textContent='';$('#g-out').innerHTML='<p class="sub">考え中…</p>';
+  try{
+    const out=parseJSON(await callGemini([{text:`あなたはユーザーの個人メモについての質問に答えるアシスタントです。JSONだけを返してください。
+形式: {"answer":"","summary":""}
+- answer: 質問への答え。日本語で簡潔に、必要なら箇条書き。英語の専門用語や固有名詞はそのまま。最新の情報（価格・営業時間・制度など）で確かでないものは、推測せず「要確認」と書き、確認先を示す。
+- summary: 答えの要点を1文で（40文字程度、句点で終わる）。
+
+## メモ
+${gemCtx.context}
+
+## 質問
+${q}`}],true));
+    const answer=String(out.answer||'').trim();
+    const summary=oneLine(out.summary)||oneLine(answer).slice(0,60);
+    await addNote(gemCtx.memoId,{id:uid(),at:now(),question:q,summary,answer,url:'',source:'api'});
+    $('#g-out').innerHTML=`<div class="gnote">${esc(summary)}</div><div class="ans">${esc(answer)}</div>
+      <p class="sub">メモに保存しました。もっと調べたいときは「Geminiで深く調べる」へ。</p>
+      <div class="row"><button class="btn" data-act="close-re">閉じる</button></div>`;
+  }catch(e){$('#g-out').innerHTML='';err.textContent=e.status===429?'AIの利用上限です。しばらくしてから試してください':(e.message||'エラーが起きました');}}
+function gemApp(){
+  const qEl=$('#g-q');const q=qEl?qEl.value.trim():'';
+  if(!q){$('#g-err').textContent='聞きたいことを入力してください';return;}
+  const prompt=`次のメモについて調べてください。\n\n【メモ】\n${gemCtx.context}\n\n【知りたいこと】\n${q}`;
+  try{navigator.clipboard.writeText(prompt).catch(()=>{});}catch(_){}
+  window.open('https://gemini.google.com/app','_blank');
+  const p={memoId:gemCtx.memoId,question:q,prompt,at:now(),snoozed:false};
+  kvSet('gemPending',p);showPaste(p);}
+function showPaste(p){
+  showModal('paste',`<div class="mh"><strong>✦ Geminiの答えを保存</strong><button class="x" data-act="close" aria-label="閉じる">×</button></div>
+  <p class="sub">質問文をコピーしてGeminiを開きました。Geminiに貼り付けて送信し、答えが出たら、答えとチャットのURLをここに貼り付けてください。</p>
+  <details><summary>コピーされていなかったときはこちら</summary><textarea readonly>${esc(p.prompt)}</textarea></details>
+  <label class="f">Geminiの答え（全部でも一部でもOK）</label><textarea id="g-ans"></textarea>
+  <label class="f">チャットのURL</label><input type="text" id="g-url" placeholder="https://gemini.google.com/app/..." autocapitalize="off" spellcheck="false">
+  <div class="err" id="g-err"></div>
+  <div class="row"><button class="btn pri" data-act="g-savepaste">1文にまとめて保存</button><button class="btn" data-act="g-cancel">この質問をやめる</button></div>`);}
+async function addNote(memoId,note){const m=await get('memos',memoId);if(!m)return;
+  m.geminiNotes=[...(m.geminiNotes||[]),note];m.updatedAt=now();await put('memos',m);}
+async function gemSavePaste(){
+  const p=await kvGet('gemPending',null);if(!p){await closeModal(true);return;}
+  const ans=$('#g-ans').value.trim(),urlRaw=$('#g-url').value.trim(),err=$('#g-err');
+  const url=/^https?:\/\//i.test(urlRaw)?urlRaw:'';
+  if(urlRaw&&!url){err.textContent='URLは https:// から始まるものを貼ってください';return;}
+  if(!ans&&!url){err.textContent='答えかURLのどちらかを貼ってください';return;}
+  let summary='';
+  if(ans&&navigator.onLine&&settings.apiKey&&settings.model){
+    err.textContent='1文にまとめています…';
+    try{const t=await callGemini([{text:`次はGeminiの回答です。要点を日本語の1文（40文字程度、句点で終わる）にまとめ、その1文だけを返してください。\n\n## 質問\n${p.question}\n\n## 回答\n${ans.slice(0,8000)}`}],false);
+      summary=oneLine(t.split('\n').find(s=>s.trim())||'');}catch(_){}}
+  if(!summary){const a=oneLine(ans);summary=a?(a.length>60?a.slice(0,60)+'…':a):`「${p.question}」を調べた。`;}
+  await addNote(p.memoId,{id:uid(),at:now(),question:p.question,summary,answer:ans,url,source:'app'});
+  await kvSet('gemPending',null);modalMode=null;
+  view='memo:'+p.memoId;await closeModal(true);toast('Geminiメモを保存しました');}
+async function checkGemPending(){
+  if(!$('#modal').classList.contains('hidden'))return;
+  const p=await kvGet('gemPending',null);if(!p||p.snoozed)return;
+  const m=await get('memos',p.memoId);if(!m||m.deleted){await kvSet('gemPending',null);return;}
+  view='memo:'+p.memoId;await render();gemCtx={memoId:p.memoId};showPaste(p);}
+
+/* ---------- バックアップ ---------- */
+async function exportData(){
+  const photos=await getAll('photos');
+  const ph=await Promise.all(photos.map(async p=>({id:p.id,memoId:p.memoId,type:p.type,data:await b64(new Blob([p.data],{type:p.type}))})));
+  const blob=new Blob([JSON.stringify({version:2,exportedAt:now(),memos:await getAll('memos'),categories:await getAll('categories'),links:await getAll('links'),photos:ph})],{type:'application/json'});
+  const name=`memo-backup-${today()}.json`;
+  const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});}catch(e){if(e.name!=='AbortError')throw e;}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}}
+async function importData(f){
+  const d=JSON.parse(await f.text());let n=0;
+  for(const m of d.memos||[]){const ex=await get('memos',m.id);if(!ex||ex.updatedAt<m.updatedAt){await put('memos',m);n++;}}
+  for(const c of d.categories||[]){const ex=await get('categories',c.id);if(!ex||ex.updatedAt<c.updatedAt)await put('categories',c);}
+  for(const l of d.links||[]){if(!(await get('links',l.id)))await put('links',l);}
+  for(const p of d.photos||[]){if(!(await get('photos',p.id))){const bin=atob(p.data);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    await put('photos',{id:p.id,memoId:p.memoId,type:p.type,data:u8.buffer});}}
+  await ensureColors();
+  alert(`読み込み完了（メモ ${n}件を追加・更新）`);}
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click',async e=>{
+  if(e.target.id==='modal'){await closeModal(false);return;}
+  const t=e.target.closest('[data-act]');if(!t)return;
+  e.stopPropagation();
+  const a=t.dataset.act,id=t.dataset.id;
+  if(a==='g-app'){gemApp();return;}
+  if(a==='compose'){if(modalMode==='compose'){closeModal(false);return;}openCompose();return;}
+  try{
+    switch(a){
+      case 'go':view=t.dataset.v;if(modalMode)await closeModal(false);break;
+      case 'open':view='memo:'+id;break;
+      case 'back':view=lastList;break;
+      case 'close':await closeModal(false);return;
+      case 'close-re':await closeModal(true);return;
+      case 'savenew':await saveNew();return;
+      case 'rmphoto':pendingFiles.splice(+t.dataset.i,1);renderPending();return;
+      case 'gemini':await openGemini();return;
+      case 'g-quick':await gemQuick();return;
+      case 'g-savepaste':await gemSavePaste();return;
+      case 'g-cancel':await kvSet('gemPending',null);modalMode=null;await closeModal(true);return;
+      case 'g-resume':{const p=await kvGet('gemPending',null);if(p){p.snoozed=false;await kvSet('gemPending',p);gemCtx={memoId:p.memoId};showPaste(p);}return;}
+      case 'g-del':{if(!confirm('これを削除しますか？'))return;const m=await get('memos',id);
+        m.geminiNotes=(m.geminiNotes||[]).filter(n=>n.id!==t.dataset.n);m.updatedAt=now();await put('memos',m);break;}
+      case 'link':await openLink(id);return;
+      case 'open-from-link':await closeModal(false);view='memo:'+id;break;
+      case 'findlinks':findLinks(true);await render();return;
+      case 'keeplink':{const l=await get('links',id);if(!l)return;l.kept=true;l.isNew=false;await put('links',l);
+        for(const mid of [l.a,l.b])await addNote(mid,{id:uid(),at:now(),question:'',summary:`しおり「${l.title}」：${l.text}`,answer:'',url:'',source:'link'});
+        await closeModal(true);toast('両方のメモに残しました');return;}
+      case 'droplink':{const l=await get('links',id);if(!l)return;l.dismissed=true;await put('links',l);
+        const dis=await kvGet('dismissedPairs',[]);dis.push([l.a,l.b].sort().join('|'));await kvSet('dismissedPairs',dis);
+        await closeModal(true);toast('しおりを外しました');return;}
+      case 'addbook':{const n=prompt('新しい本の名前（例：読みたい本）');if(!n||!n.trim())return;const c=await addCategory(n.trim());popIds.add(c.id);break;}
+      case 'pin':{const c=await get('categories',id);c.pinned=!c.pinned;c.updatedAt=now();await put('categories',c);popIds.add(c.id);
+        toast(c.pinned?'上の段に置きました':'本棚に戻しました');break;}
+      case 'renamecat':{const c=await get('categories',id);const n=prompt('新しい名前',c.name);if(!n||!n.trim())return;c.name=n.trim();c.updatedAt=now();await put('categories',c);break;}
+      case 'delcat':{const c=await get('categories',id);if(!confirm(`「${c.name}」の本を削除しますか？\n中のメモは「未分類」に移ります。`))return;
+        c.deleted=true;c.pinned=false;c.updatedAt=now();await put('categories',c);
+        for(const m of await getAll('memos'))if(m.categoryId===id){m.categoryId=null;m.updatedAt=now();await put('memos',m);}
+        view='home';break;}
+      case 'savememo':{const m=await get('memos',id);const nc=$('#e-cat').value||null;
+        if(nc!==(m.categoryId||null)){m.catManual=true;bumpIds.add(nc||'');}
+        m.categoryId=nc;m.title=$('#e-title').value.trim();m.text=$('#e-text').value;m.raw=$('#e-raw').value;m.updatedAt=now();
+        await put('memos',m);view=lastList;toast('保存しました');break;}
+      case 'reorg':{const m=await get('memos',id);m.raw=$('#e-raw').value;m.status='pending';m.catManual=false;m.error='';m.updatedAt=now();
+        await put('memos',m);view=lastList;await render();processQueue();return;}
+      case 'delmemo':{if(!confirm('このメモを削除しますか？'))return;const m=await get('memos',id);
+        const others=(await getAll('memos')).filter(x=>x.id!==id&&!x.deleted);
+        for(const pid of m.photoIds||[]){
+          if(others.some(x=>(x.photoIds||[]).includes(pid)))continue;
+          await del('photos',pid);if(urlCache.has(pid)){URL.revokeObjectURL(urlCache.get(pid));urlCache.delete(pid);}}
+        m.photoIds=[];m.deleted=true;m.updatedAt=now();await put('memos',m);
+        for(const l of await getAll('links'))if((l.a===id||l.b===id)&&!l.dismissed){l.dismissed=true;await put('links',l);}
+        view=lastList;break;}
+      case 'savekey':{const key=$('#s-key').value.trim();settings.apiKey=key;await kvSet('apiKey',key);
+        if(key){const list=await fetchModels(key);settings.models=list;await kvSet('models',list);
+          if(!list.includes(settings.model)){settings.model=pickDefault(list);await kvSet('model',settings.model);}
+          alert(`保存しました。使用モデル: ${settings.model||'（なし）'}`);quotaHit=false;processQueue();}
+        break;}
+      case 'savesettings':settings.model=$('#s-model').value;settings.allowNew=$('#s-allownew').checked;settings.autoLinks=$('#s-autolinks').checked;
+        await kvSet('model',settings.model);await kvSet('allowNew',settings.allowNew);await kvSet('autoLinks',settings.autoLinks);
+        quotaHit=false;toast('保存しました');processQueue();break;
+      case 'runnow':quotaHit=false;processQueue();return;
+      case 'export':await exportData();return;
+      default:return;
+    }
+    await render();
+    if(['open','back','go','open-from-link'].includes(a))window.scrollTo(0,0);
+  }catch(err){alert(err.message||String(err));}
+});
+document.addEventListener('change',async e=>{
+  if(e.target.id==='photo'){pendingFiles.push(...e.target.files);e.target.value='';renderPending();}
+  if(e.target.id==='s-import'){const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{await importData(f);await render();}catch(err){alert('読み込み失敗: '+err.message);}}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='input'){draft=e.target.value;kvSet('draft',draft);
+    e.target.style.height='auto';e.target.style.height=Math.min(Math.max(e.target.scrollHeight,160),window.innerHeight*0.45)+'px';}
+  if(e.target.id==='q')runSearch();
+  if(e.target.id==='g-q'||e.target.id==='g-ans'||e.target.id==='g-url'){const er=$('#g-err');if(er)er.textContent='';}
+});
+window.addEventListener('online',processQueue);
+window.addEventListener('offline',refresh);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){processQueue();checkGemPending();}});
+setInterval(()=>{if(document.visibilityState==='visible')processQueue();},60000);
+
+(async()=>{
+  db=await openDB();await loadSettings();await ensureColors();draft=await kvGet('draft','');
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+  await render();processQueue();checkGemPending();
+  if(draft.trim())toast('書きかけのメモがあります（＋で続きから）');
+})();
 </script>
 </body>
 </html>
