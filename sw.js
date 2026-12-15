@@ -1,4 +1,4 @@
-const CACHE = 'memo-v5'; // アプリを更新したら v6, v7… と変える
+const CACHE = 'memo-v6'; // アプリを更新したら v7, v8… と変える
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {

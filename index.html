@@ -20,6 +20,12 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 .top{display:flex;align-items:center;justify-content:space-between}
 .top strong{font-size:20px}
 .icon{width:44px;height:44px;border-radius:50%;border:none;background:var(--card);color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0}
+.top-actions{display:flex;align-items:center;gap:6px}
+.completed-btn{min-height:44px;border:none;border-radius:999px;background:var(--card);color:var(--ink);padding:0 12px;font-size:14px;font-weight:700}
+.complete-btn,.restore-btn{width:44px;height:44px;min-width:44px;border:none;border-radius:50%;background:#F6EADB;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:20px;padding:0}
+.mc.completed{border-color:var(--line)!important}
+.mc.completed .mt,.mc.completed .ms{text-decoration:line-through;text-decoration-thickness:2px;color:var(--sub)}
+.completed-category{display:flex;align-items:center;gap:10px}
 #status{font-size:12px;color:var(--sub);min-height:18px}
 main{padding:6px 12px 12px}
 .sec{font-size:13px;color:var(--sub);font-weight:600;margin:12px 6px 6px;display:flex;align-items:center;gap:6px}
@@ -110,9 +116,12 @@ details summary{color:var(--sub);font-size:13px}
 <header>
   <div class="top">
     <strong data-act="go" data-v="home">なんでもメモ</strong>
-    <button class="icon" data-act="go" data-v="settings" aria-label="設定">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-    </button>
+    <div class="top-actions">
+      <button class="completed-btn" data-act="go" data-v="completed" aria-label="完了済み一覧">✓ 完了済み</button>
+      <button class="icon" data-act="go" data-v="settings" aria-label="設定">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
   </div>
   <div id="status"></div>
 </header>
@@ -168,7 +177,7 @@ let db, settings={apiKey:'',model:'',models:[],allowNew:true,autoLinks:true};
 let view='home', lastList='home', pendingFiles=[], processing=false, quotaHit=false, linking=false;
 let modalMode=null, gemCtx=null, draft='', bumpIds=new Set(), popIds=new Set();
 const urlCache=new Map();
-const isListView=v=>v==='home'||v.startsWith('cat:')||v==='marks';
+const isListView=v=>v==='home'||v.startsWith('cat:')||v==='marks'||v==='completed'||v.startsWith('completed:')||v==='search';
 
 /* ---------- 保存（IndexedDB） ---------- */
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('memoapp',2);
@@ -248,10 +257,11 @@ function shelves(items,addSlot){
   return rows.map(r=>`<div class="wall">${r.map(it=>it.add?`<div class="bk add" data-act="addbook" style="width:44px;height:118px" aria-label="本を追加">+</div>`:bookHTML(it.c,it.count,it.tabs)).join('')}</div><div class="plank"></div>`).join('');}
 async function homeHTML(){
   const {memos,cats,catOf,links}=await loadAll();
+  const activeMemos=memos.filter(m=>!m.completed);
   const count=new Map(),last=new Map();
-  for(const m of memos){const k=catOf(m)||'';count.set(k,(count.get(k)||0)+1);const t=m.updatedAt||m.createdAt;if(!last.has(k)||last.get(k)<t)last.set(k,t);}
+  for(const m of activeMemos){const k=catOf(m)||'';count.set(k,(count.get(k)||0)+1);const t=m.updatedAt||m.createdAt;if(!last.has(k)||last.get(k)<t)last.set(k,t);}
   // しおりの付箋を本ごとに
-  const memoCat=new Map(memos.map(m=>[m.id,catOf(m)||'']));
+  const memoCat=new Map(activeMemos.map(m=>[m.id,catOf(m)||'']));
   const tabsOf=new Map();const fresh=[];
   links.forEach((l,i)=>{const n=i+1;const isFresh=l.isNew&&!l.shown;if(isFresh)fresh.push(l);
     const cs=new Set([memoCat.get(l.a),memoCat.get(l.b)].filter(x=>x!==undefined));
@@ -263,12 +273,12 @@ async function homeHTML(){
   if(count.get(''))rest.push(item(null));
   rest.sort((a,b)=>{const la=last.get(a.c?a.c.id:'')||'',lb=last.get(b.c?b.c.id:'')||'';return lb.localeCompare(la);});
   let h='';
-  if(!memos.length&&!cats.length)h+=`<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:600">最初のメモを書いてみましょう</div><div class="sub" style="margin-top:4px">下の＋から。書いた内容に合わせて、AIが本を作って並べます。</div></div>`;
+  if(!activeMemos.length&&!cats.length)h+=`<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:600">最初のメモを書いてみましょう</div><div class="sub" style="margin-top:4px">下の＋から。書いた内容に合わせて、AIが本を作って並べます。</div></div>`;
   if(pinned.length)h+=`<div class="sec">ピン止め（毎日見る本）</div>`+shelves(pinned,false);
   h+=`<div class="sec">本棚</div>`+shelves(rest,true);
-  if(memos.length){h+=`<div class="sec">すべてのメモ</div>`;
+  if(activeMemos.length){h+=`<div class="sec">すべてのメモ</div>`;
     const cmap=new Map(cats.map(c=>[c.id,c]));
-    h+=(await Promise.all(memos.map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}
+    h+=(await Promise.all(activeMemos.map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join('');}
   return h;}
 
 async function memoCard(m,cat){
@@ -278,16 +288,19 @@ async function memoCard(m,cat){
   const gm=(m.geminiNotes||[]).length?`<span class="chip gm">✦ ${(m.geminiNotes||[]).length}</span>`:'';
   const ph=(m.photoIds||[]).length?`<span class="sub">📷${(m.photoIds||[]).length}</span>`:'';
   const sub=m.text?oneLine(m.text):'';
-  return `<div class="mc${popIds.has(m.id)?' pop':''}" data-act="open" data-id="${m.id}" style="border-color:${col.b}">
+  const action=m.completed
+    ?'<button class="restore-btn" data-act="restore" data-id="'+m.id+'" aria-label="未完了に戻す">↶</button>'
+    :'<button class="complete-btn" data-act="complete" data-id="'+m.id+'" aria-label="完了にする">✓</button>';
+  return `<div class="mc${m.completed?' completed':''}${popIds.has(m.id)?' pop':''}" data-act="open" data-id="${m.id}" style="border-color:${col.b}">
     <span class="dot" style="background:${col.b};border-color:${col.d}"></span>
-    <div class="mn"><div class="mt">${esc(title)}</div>${sub&&sub!==title?`<div class="ms">${esc(sub)}</div>`:''}</div>${ph}${gm}${badge}</div>`;}
+    <div class="mn"><div class="mt">${esc(title)}</div>${sub&&sub!==title?`<div class="ms">${esc(sub)}</div>`:''}</div>${ph}${gm}${badge}${action}</div>`;}
 
 /* ---------- 画面：本の中 ---------- */
 async function bookPageHTML(id){
   const {memos,cats,catOf}=await loadAll();
   const c=id?cats.find(x=>x.id===id):null;
   if(id&&!c)return '<p>この本は見つかりません</p>';
-  const col=colorOf(c);const list=memos.filter(m=>(catOf(m)||'')===id);
+  const col=colorOf(c);const list=memos.filter(m=>!m.completed&&(catOf(m)||'')===id);
   let h=`<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 本棚</button></div>
   <div class="card" style="display:flex;gap:12px;align-items:center;border-color:${col.b}">
     <span style="width:22px;height:56px;border-radius:3px;background:${col.b};border-left:4px solid ${col.l};border-right:4px solid ${col.d}"></span>
@@ -323,6 +336,7 @@ async function memoHTML(id){
   ${banner}
   <div class="card" style="border-color:${col.b}">
     <div class="sub">${fmt(m.createdAt)} ・ ${s}</div>
+    <div class="row" style="margin:8px 0 0"><button class="btn${m.completed?'':' pri'}" data-act="${m.completed?'restore':'complete'}" data-id="${m.id}">${m.completed?'↶ 未完了に戻す':'✓ 完了にする'}</button></div>
     ${m.status==='error'?`<p class="sub">${esc(m.error)}</p>`:''}
     <label class="f">タイトル</label><input type="text" id="e-title" value="${esc(m.title)}">
     <label class="f">本（カテゴリ）</label><select id="e-cat">${opts}</select>
@@ -343,7 +357,7 @@ async function runSearch(){
   const q=($('#q')||{}).value?.trim().toLowerCase()||'';const out=$('#sres');if(!out)return;
   if(!q){out.innerHTML='<p class="sub">言葉を入れると、タイトル・本文・原文から探します。</p>';return;}
   const {memos,cats,catOf}=await loadAll();const cmap=new Map(cats.map(c=>[c.id,c]));
-  const hits=memos.filter(m=>[m.title,m.text,m.raw].some(x=>String(x||'').toLowerCase().includes(q)));
+  const hits=memos.filter(m=>!m.completed&&[m.title,m.text,m.raw].some(x=>String(x||'').toLowerCase().includes(q)));
   out.innerHTML=hits.length?(await Promise.all(hits.slice(0,80).map(m=>memoCard(m,cmap.get(catOf(m))||null)))).join(''):'<p class="sub">見つかりませんでした。</p>';}
 
 /* ---------- 画面：しおり一覧 ---------- */
@@ -360,6 +374,46 @@ async function marksHTML(){
       <div style="display:flex;align-items:center;gap:8px"><span class="tab" style="position:static;height:24px;border-radius:4px;padding-top:3px">${i+1}</span>
       <span style="font-weight:700;flex:1">${esc(l.title)}</span>${l.isNew?'<span class="chip" style="background:var(--acc);color:#fff">新着</span>':''}${l.kept?'<span class="chip gm">残した</span>':''}</div>
       <div class="row" style="margin-top:8px"><span class="chip" style="background:${ca.b};color:${ca.i}">${esc(a.title||'メモ')}</span><span class="chip" style="background:${cb.b};color:${cb.i}">${esc(b.title||'メモ')}</span></div></div>`;});
+  return h;}
+
+/* ---------- 画面：完了済み ---------- */
+async function completedHTML(){
+  const {memos,cats,catOf}=await loadAll();
+  const completed=memos.filter(m=>m.completed);
+  if(!completed.length)return '<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:700">完了済みはまだありません</div><div class="sub" style="margin-top:4px">メモの✓ボタンで完了にできます。</div></div>';
+  const cmap=new Map(cats.map(c=>[c.id,c]));
+  const counts=new Map();
+  completed.forEach(m=>{const k=catOf(m)||'';counts.set(k,(counts.get(k)||0)+1);});
+  let h='<div class="sec" style="margin-top:4px">完了済みのカテゴリ</div>';
+  const keys=[...counts.keys()].sort((a,b)=>{
+    const an=a?cmap.get(a)?.name||'未分類':'未分類';
+    const bn=b?cmap.get(b)?.name||'未分類':'未分類';
+    return an.localeCompare(bn,'ja');
+  });
+  for(const k of keys){
+    const c=k?cmap.get(k)||null:null;
+    const col=colorOf(c);
+    h+=`<div class="card completed-category" data-act="go" data-v="completed:${k}" style="border-color:${col.b}">
+      <span style="width:18px;height:46px;border-radius:3px;background:${col.b};border-left:4px solid ${col.l};border-right:4px solid ${col.d}"></span>
+      <div class="grow"><div style="font-size:18px;font-weight:700">${esc(c?c.name:'未分類')}</div><div class="sub">${counts.get(k)}件</div></div><span style="color:var(--sub);font-size:20px">›</span>
+    </div>`;
+  }
+  return h;}
+
+async function completedCategoryHTML(id){
+  const {memos,cats,catOf}=await loadAll();
+  const c=id?cats.find(x=>x.id===id):null;
+  if(id&&!c)return '<p>このカテゴリは見つかりません</p>';
+  const col=colorOf(c);
+  const list=memos.filter(m=>m.completed&&(catOf(m)||'')===id)
+    .sort((a,b)=>(b.completedAt||b.updatedAt||b.createdAt).localeCompare(a.completedAt||a.updatedAt||a.createdAt));
+  let h=`<div class="row" style="margin:0 0 10px"><button class="btn sm" data-act="back">← 完了済み</button></div>
+  <div class="card" style="border-color:${col.b}">
+    <div style="font-size:20px;font-weight:700">${esc(c?c.name:'未分類')}</div>
+    <div class="sub">完了済み ${list.length}件</div>
+  </div>`;
+  if(!list.length)h+='<p class="sub">完了済みのメモはありません。</p>';
+  else h+=(await Promise.all(list.map(m=>memoCard(m,c)))).join('');
   return h;}
 
 /* ---------- 画面：設定 ---------- */
@@ -403,6 +457,8 @@ async function render(){
   let html='';
   if(v==='home')html=await homeHTML();
   else if(v.startsWith('cat:'))html=await bookPageHTML(v.slice(4));
+  else if(v==='completed')html=await completedHTML();
+  else if(v.startsWith('completed:'))html=await completedCategoryHTML(v.slice(10));
   else if(v.startsWith('memo:'))html=await memoHTML(v.slice(5));
   else if(v==='search')html=searchHTML();
   else if(v==='marks')html=await marksHTML();
@@ -714,7 +770,9 @@ document.addEventListener('click',async e=>{
     switch(a){
       case 'go':view=t.dataset.v;if(modalMode)await closeModal(false);break;
       case 'open':view='memo:'+id;break;
-      case 'back':view=lastList;break;
+      case 'back':
+        view=view.startsWith('completed:')?'completed':lastList;
+        break;
       case 'close':await closeModal(false);return;
       case 'close-re':await closeModal(true);return;
       case 'savenew':await saveNew();return;
@@ -726,6 +784,10 @@ document.addEventListener('click',async e=>{
       case 'g-resume':{const p=await kvGet('gemPending',null);if(p){p.snoozed=false;await kvSet('gemPending',p);gemCtx={memoId:p.memoId};showPaste(p);}return;}
       case 'g-del':{if(!confirm('これを削除しますか？'))return;const m=await get('memos',id);
         m.geminiNotes=(m.geminiNotes||[]).filter(n=>n.id!==t.dataset.n);m.updatedAt=now();await put('memos',m);break;}
+      case 'complete':{const m=await get('memos',id);if(!m)return;m.completed=true;m.completedAt=now();m.updatedAt=now();await put('memos',m);
+        popIds.add(m.id);toast('完了済みにしました');break;}
+      case 'restore':{const m=await get('memos',id);if(!m)return;m.completed=false;delete m.completedAt;m.updatedAt=now();await put('memos',m);
+        popIds.add(m.id);toast('未完了に戻しました');break;}
       case 'link':await openLink(id);return;
       case 'open-from-link':await closeModal(false);view='memo:'+id;break;
       case 'findlinks':findLinks(true);await render();return;
