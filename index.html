@@ -653,7 +653,10 @@ async function saveNew(){
     const id=uid(),photoIds=[];
     for(const f of pendingFiles){const b=await resize(f,1600);const pid=uid();
       await put('photos',{id:pid,memoId:id,type:'image/jpeg',data:await b.arrayBuffer()});photoIds.push(pid);}
-    await put('memos',{id,createdAt:now(),updatedAt:now(),raw,title:'',text:'',categoryId:null,catManual:false,photoIds,status:'pending',error:'',deleted:false,detail:null});
+    const categoryId=view.startsWith('cat:')?view.slice(4)||null:null;
+    const category=categoryId?await get('categories',categoryId):null;
+    const keepCategory=view.startsWith('cat:')&&(!categoryId||(category&&!category.deleted));
+    await put('memos',{id,createdAt:now(),updatedAt:now(),raw,title:'',text:'',categoryId:keepCategory?categoryId:null,catManual:keepCategory,photoIds,status:'pending',error:'',deleted:false,detail:null});
     draft='';await kvSet('draft','');pendingFiles=[];popIds.add(id);
     if(!isListView(view)||view==='marks')view='home';
     await closeModal(true);toast('保存しました');processQueue();
